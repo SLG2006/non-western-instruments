@@ -1,25 +1,7 @@
 candidate_id,instrument,reason
-fs:223720,acoustic_guitar,tag loop
-fs:223721,acoustic_guitar,tag loop
-fs:223722,acoustic_guitar,tag loop
-fs:223723,acoustic_guitar,tag loop
-fs:223725,acoustic_guitar,tag loop
 fs:274283,acoustic_guitar,uploader gen_ai_preference no-gen-ai
-fs:39086,acoustic_guitar,tag loop
-fs:39087,acoustic_guitar,tag loop
-fs:39088,acoustic_guitar,tag loop
-fs:429538,acoustic_guitar,tag loop
-fs:466478,acoustic_guitar,tag loop
-fs:511819,acoustic_guitar,tag loop
-fs:516086,acoustic_guitar,tag loops
-fs:517559,acoustic_guitar,tag loop
-fs:517564,acoustic_guitar,tag loop
-fs:53274,acoustic_guitar,tag loops
-fs:53277,acoustic_guitar,tag loops
 fs:608079,acoustic_guitar,uploader gen_ai_preference no-gen-ai
-fs:657751,acoustic_guitar,"tag loop,loopable"
-fs:658852,acoustic_guitar,tag loop
-fs:660164,acoustic_guitar,tag loop
+fs:657751,acoustic_guitar,uploader gen_ai_preference no-gen-ai
 fs:800553,acoustic_guitar,uploader gen_ai_preference no-gen-ai
 fs:800554,acoustic_guitar,uploader gen_ai_preference no-gen-ai
 fs:800558,acoustic_guitar,uploader gen_ai_preference no-gen-ai
@@ -31,69 +13,25 @@ fs:800565,acoustic_guitar,uploader gen_ai_preference no-gen-ai
 fs:800584,acoustic_guitar,uploader gen_ai_preference no-gen-ai
 fs:800588,acoustic_guitar,uploader gen_ai_preference no-gen-ai
 fs:800589,acoustic_guitar,uploader gen_ai_preference no-gen-ai
-fs:82389,acoustic_guitar,tag loop
 fs:94564,acoustic_guitar,uploader gen_ai_preference no-gen-ai
 fs:99187,acoustic_guitar,license sampling+
-fs:451314,bombo,tag loop
 fs:196357,charango,already listed under bombo
+fs:406906,charango,already listed under quena
 fs:45658,charango,license sampling+
-fs:679468,charango,tag loop
-fs:111414,darbuka,tag loop
-fs:124418,darbuka,tag loop
-fs:124419,darbuka,tag loop
-fs:124420,darbuka,tag loop
-fs:16396,darbuka,tag loop
-fs:16397,darbuka,tag loop
-fs:176014,darbuka,tag loop
-fs:184830,darbuka,tag loop
-fs:271098,darbuka,tag loop
-fs:318582,darbuka,tag loops
-fs:320801,darbuka,tag loop
-fs:321434,darbuka,tag loop
-fs:337443,darbuka,tag loop
-fs:369208,darbuka,tag loop
-fs:426198,darbuka,tag loop
-fs:444012,darbuka,tag loop
-fs:452805,darbuka,tag loop
-fs:467333,darbuka,tag loop
-fs:467334,darbuka,tag loop
-fs:467335,darbuka,tag loop
-fs:467336,darbuka,tag loop
-fs:467337,darbuka,tag loop
-fs:467338,darbuka,tag loop
-fs:467339,darbuka,tag loop
-fs:538253,darbuka,tag loop
-fs:624888,darbuka,tag loop
-fs:691768,darbuka,"tag drum-loop,loop"
-fs:723716,darbuka,tag loop
-fs:803228,darbuka,tag drum-loop
-fs:853615,darbuka,tag loop
+fs:124418,darbuka,uploader gen_ai_preference no-gen-ai
+fs:124419,darbuka,uploader gen_ai_preference no-gen-ai
+fs:124420,darbuka,uploader gen_ai_preference no-gen-ai
 wc:86043649,darbuka,license by-sa
-fs:429050,dizi,tag loop
-fs:429051,dizi,tag loop
-fs:429052,dizi,tag loop
-fs:429053,dizi,tag loop
-fs:429054,dizi,tag loop
-fs:429055,dizi,tag loop
-fs:429056,dizi,tag loop
-fs:429057,dizi,tag loop
-fs:429058,dizi,tag loop
-fs:429059,dizi,tag loop
-fs:429060,dizi,tag loop
-fs:429061,dizi,tag loop
-fs:429062,dizi,tag loop
-fs:429063,dizi,tag loop
-fs:429064,dizi,tag loop
-fs:429065,dizi,tag loop
-fs:429066,dizi,tag loop
-fs:429847,dizi,tag loop
-fs:429849,dizi,tag loop
-fs:429852,dizi,tag loop
-fs:429853,dizi,tag loop
-fs:429854,dizi,tag loop
-fs:429856,dizi,tag loop
-fs:429866,dizi,tag loop
-fs:464010,dizi,tag loop
+fs:115579,dizi,uploader gen_ai_preference no-gen-ai
+fs:115580,dizi,uploader gen_ai_preference no-gen-ai
+fs:115581,dizi,uploader gen_ai_preference no-gen-ai
+fs:115582,dizi,uploader gen_ai_preference no-gen-ai
+fs:162039,dizi,already listed under pipa
+fs:162107,dizi,already listed under erhu
+fs:351571,dizi,already listed under tabla
+fs:396460,dizi,already listed under sitar
+fs:712013,dizi,already listed under ney
+fs:162113,erhu,already listed under dizi
 fs:23895,erhu,license sampling+
 fs:23903,erhu,license sampling+
 fs:23904,erhu,license sampling+
@@ -107,12 +45,9 @@ fs:23931,erhu,license sampling+
 fs:23935,erhu,license sampling+
 fs:23937,erhu,license sampling+
 fs:23938,erhu,license sampling+
-fs:399810,erhu,tag loop
+fs:396903,erhu,already listed under guzheng
+fs:399810,erhu,uploader gen_ai_preference no-gen-ai
 fs:453003,erhu,human decision
-fs:489554,erhu,tag loop
-fs:519176,erhu,tag loop
-fs:554614,erhu,tag loop
-fs:565196,erhu,"tag loop,loops"
 fs:754128,erhu,already listed under dizi
 fs:754129,erhu,already listed under dizi
 wc:13251997,erhu,human decision
@@ -126,64 +61,65 @@ fs:162095,flute,already listed under dizi
 fs:339341,flute,already listed under dizi
 fs:339357,flute,already listed under dizi
 fs:427849,flute,already listed under dizi
-fs:429050,flute,tag loop
-fs:429051,flute,tag loop
-fs:429052,flute,tag loop
-fs:429053,flute,tag loop
-fs:429054,flute,tag loop
-fs:429055,flute,tag loop
-fs:429056,flute,tag loop
-fs:429057,flute,tag loop
-fs:429058,flute,tag loop
-fs:429059,flute,tag loop
-fs:429060,flute,tag loop
-fs:429061,flute,tag loop
-fs:429062,flute,tag loop
-fs:429063,flute,tag loop
-fs:429064,flute,tag loop
-fs:429065,flute,tag loop
-fs:429066,flute,tag loop
-fs:429847,flute,tag loop
-fs:429849,flute,tag loop
-fs:429852,flute,tag loop
-fs:429853,flute,tag loop
-fs:429854,flute,tag loop
-fs:429856,flute,tag loop
-fs:429866,flute,tag loop
-fs:431287,flute,tag loop
-fs:431288,flute,tag loop
-fs:431289,flute,tag loop
-fs:591096,flute,tag loop
-fs:591100,flute,tag loop
+fs:429050,flute,already listed under dizi
+fs:429051,flute,already listed under dizi
+fs:429052,flute,already listed under dizi
+fs:429053,flute,already listed under dizi
+fs:429054,flute,already listed under dizi
+fs:429055,flute,already listed under dizi
+fs:429056,flute,already listed under dizi
+fs:429057,flute,already listed under dizi
+fs:429058,flute,already listed under dizi
+fs:429059,flute,already listed under dizi
+fs:429060,flute,already listed under dizi
+fs:429061,flute,already listed under dizi
+fs:429062,flute,already listed under dizi
+fs:429063,flute,already listed under dizi
+fs:429064,flute,already listed under dizi
+fs:429065,flute,already listed under dizi
+fs:429066,flute,already listed under dizi
+fs:429847,flute,already listed under dizi
+fs:429849,flute,already listed under dizi
+fs:429852,flute,already listed under dizi
+fs:429853,flute,already listed under dizi
+fs:429854,flute,already listed under dizi
+fs:429856,flute,already listed under dizi
+fs:429866,flute,already listed under dizi
 fs:814710,flute,uploader gen_ai_preference no-gen-ai
 fs:816095,flute,uploader gen_ai_preference no-gen-ai
-fs:865576,flute,tag loop
-fs:222552,guzheng,tag loop
-fs:222655,guzheng,tag loop
-fs:545155,guzheng,tag loop
+fs:409277,guzheng,already listed under pipa
 fs:573972,guzheng,already listed under erhu
-fs:666269,guzheng,tag loop
+fs:712013,guzheng,already listed under ney
 fs:725404,guzheng,already listed under dizi
 fs:725442,guzheng,already listed under dizi
 fs:725585,guzheng,already listed under dizi
 fs:725829,guzheng,already listed under dizi
 fs:754128,guzheng,already listed under dizi
 fs:754129,guzheng,already listed under dizi
-fs:830014,guzheng,tag loop
+fs:830014,guzheng,uploader gen_ai_preference no-gen-ai
 wc:49295369,guzheng,license by-sa
-fs:440815,ney,tag loop
-fs:440816,ney,tag loop
-fs:440817,ney,tag loop
-fs:128355,oud,tag loop
+fs:369208,ney,already listed under darbuka
+fs:382474,ney,already listed under darbuka
+fs:383229,ney,already listed under darbuka
+fs:415810,ney,already listed under dizi
+fs:415812,ney,already listed under dizi
+fs:416512,ney,already listed under dizi
+fs:431287,ney,already listed under flute
+fs:431288,ney,already listed under flute
+fs:431289,ney,already listed under flute
+fs:454617,ney,already listed under siku
+fs:454785,ney,already listed under flute
+fs:454786,ney,already listed under flute
+fs:454787,ney,already listed under flute
+fs:654971,ney,already listed under darbuka
+fs:128355,oud,already listed under ney
 fs:186702,oud,already listed under darbuka
 fs:186703,oud,already listed under darbuka
-fs:260873,oud,tag loop
-fs:440815,oud,tag loop
-fs:440816,oud,tag loop
-fs:440817,oud,tag loop
-fs:51829,oud,tag loop
-fs:545155,oud,tag loop
-fs:732051,oud,tag loop
+fs:440815,oud,already listed under ney
+fs:440816,oud,already listed under ney
+fs:440817,oud,already listed under ney
+fs:545155,oud,already listed under guzheng
+fs:732051,oud,already listed under ney
 fs:876855,oud,already listed under ney
 wc:6145134,oud,license by-sa
 wc:68284735,oud,license by-sa
@@ -195,8 +131,12 @@ wc:68284755,oud,license by-sa
 fs:162033,pipa,already listed under dizi
 fs:162034,pipa,already listed under dizi
 fs:162036,pipa,already listed under dizi
-fs:162113,pipa,already listed under erhu
+fs:162113,pipa,already listed under dizi
+fs:351571,pipa,already listed under tabla
 fs:546978,pipa,already listed under guzheng
+fs:569573,pipa,already listed under erhu
+fs:569574,pipa,already listed under erhu
+fs:68961,pipa,license sampling+
 fs:725404,pipa,already listed under dizi
 fs:725442,pipa,already listed under dizi
 fs:725585,pipa,already listed under dizi
@@ -205,11 +145,14 @@ fs:754128,pipa,already listed under dizi
 fs:754129,pipa,already listed under dizi
 wc:141577206,pipa,license by-sa
 wc:44671582,pipa,license by-sa
+fs:116048,qanun,already listed under ney
+fs:116049,qanun,already listed under ney
+fs:116050,qanun,already listed under ney
 fs:162197,qanun,already listed under oud
 fs:162198,qanun,already listed under oud
 fs:162200,qanun,already listed under oud
 fs:162204,qanun,already listed under oud
-fs:690455,qanun,tag loop
+fs:706052,qanun,already listed under ney
 wc:136851319,qanun,license by-sa
 wc:64184198,qanun,license by-sa
 wc:64184234,qanun,license by-sa
@@ -218,19 +161,18 @@ fs:415810,quena,already listed under dizi
 fs:415812,quena,already listed under dizi
 fs:416512,quena,already listed under dizi
 fs:431387,quena,already listed under flute
-fs:463714,quena,tag loop
-fs:463716,quena,tag loop
-fs:464010,quena,tag loop
-fs:469513,quena,tag loop
-fs:469514,quena,tag loop
+fs:464010,quena,already listed under dizi
 fs:520603,quena,already listed under flute
-fs:569393,quena,tag loop
+fs:98060,quena,uploader gen_ai_preference no-gen-ai
+fs:415810,siku,already listed under dizi
+fs:415812,siku,already listed under dizi
+fs:416512,siku,already listed under dizi
 fs:454785,siku,already listed under flute
 fs:454786,siku,already listed under flute
 fs:454787,siku,already listed under flute
-fs:463714,siku,tag loop
-fs:474796,siku,tag loop
-fs:474797,siku,tag loop
+fs:463714,siku,already listed under quena
+fs:521434,siku,already listed under quena
+fs:869803,siku,already listed under quena
 wc:1175858,siku,human decision
 wc:124653749,siku,human decision
 wc:169272145,siku,human decision
@@ -271,39 +213,19 @@ wc:169484101,siku,human decision
 wc:169484102,siku,human decision
 wc:169484103,siku,human decision
 wc:193198426,siku,human decision
-fs:121068,sitar,"tag loop,loops"
 fs:125980,sitar,already listed under flute
 fs:14421,sitar,license sampling+
-fs:202501,sitar,tag loop
 fs:20318,sitar,license sampling+
-fs:220221,sitar,tag loop
-fs:380071,sitar,tag loop
-fs:38099,sitar,tag loops
 fs:41352,sitar,license sampling+
-fs:434351,sitar,tag loop
-fs:435531,sitar,tag loop
-fs:514801,sitar,tag loop
-fs:514802,sitar,tag loop
-fs:514803,sitar,tag loop
-fs:514804,sitar,tag loop
-fs:514805,sitar,tag loop
-fs:514806,sitar,tag loop
-fs:514807,sitar,tag loop
-fs:514808,sitar,tag loop
-fs:514809,sitar,tag loop
-fs:514810,sitar,tag loop
-fs:558137,sitar,tag loop
 fs:577590,sitar,uploader gen_ai_preference no-gen-ai
 fs:684358,sitar,already listed under darbuka
-fs:724812,sitar,tag loop
-fs:724816,sitar,"tag loop,loopable"
-fs:724860,sitar,tag loop
-fs:724861,sitar,tag loop
-fs:733316,sitar,tag loop
+fs:724812,sitar,uploader gen_ai_preference no-gen-ai
+fs:724816,sitar,uploader gen_ai_preference no-gen-ai
+fs:724860,sitar,uploader gen_ai_preference no-gen-ai
+fs:724861,sitar,uploader gen_ai_preference no-gen-ai
+fs:733316,sitar,uploader gen_ai_preference no-gen-ai
 fs:754128,sitar,already listed under dizi
 fs:754129,sitar,already listed under dizi
-fs:754604,sitar,tag loop
-fs:860514,sitar,tag loop
 fs:89184,sitar,uploader gen_ai_preference no-gen-ai
 wc:117313203,sitar,license by-sa
 wc:122856256,sitar,license by-sa
@@ -312,112 +234,10 @@ wc:122856270,sitar,license by-sa
 wc:16872752,sitar,license by-sa
 wc:26776070,sitar,license by-sa
 wc:42521985,sitar,license by-sa
-fs:101274,snare_drum,tag loop
 fs:108416,snare_drum,license sampling+
-fs:173855,snare_drum,"tag loop,loops"
-fs:194252,snare_drum,tag loop
-fs:205805,snare_drum,tag loop
-fs:205806,snare_drum,tag loop
-fs:210447,snare_drum,"tag drum-loop,loop"
-fs:233635,snare_drum,tag loop
-fs:347721,snare_drum,tag loop
 fs:38416,snare_drum,license sampling+
 fs:38417,snare_drum,license sampling+
-fs:385676,snare_drum,tag loop
-fs:388842,snare_drum,"tag drum-loop,loop"
-fs:413243,snare_drum,"tag drum-loop,loop"
-fs:418742,snare_drum,"tag drum-loop,loop"
-fs:418744,snare_drum,"tag drum-loop,loop"
-fs:418745,snare_drum,"tag drum-loop,loop"
-fs:418746,snare_drum,"tag drum-loop,loop"
-fs:418750,snare_drum,"tag drum-loop,loop"
-fs:418752,snare_drum,"tag drum-loop,loop"
-fs:420264,snare_drum,tag loop
-fs:420265,snare_drum,tag loop
-fs:420266,snare_drum,tag loop
-fs:420267,snare_drum,tag loop
-fs:420268,snare_drum,tag loop
-fs:420269,snare_drum,tag loop
-fs:420270,snare_drum,tag loop
-fs:420271,snare_drum,tag loop
-fs:420272,snare_drum,tag loop
-fs:420273,snare_drum,tag loop
-fs:420274,snare_drum,tag loop
-fs:420275,snare_drum,tag loop
-fs:420276,snare_drum,tag loop
-fs:420277,snare_drum,tag loop
-fs:420278,snare_drum,tag loop
-fs:420279,snare_drum,tag loop
-fs:420280,snare_drum,tag loop
-fs:420281,snare_drum,tag loop
-fs:420282,snare_drum,tag loop
-fs:420283,snare_drum,tag loop
-fs:420284,snare_drum,tag loop
-fs:420285,snare_drum,tag loop
-fs:420286,snare_drum,tag loop
-fs:420287,snare_drum,tag loop
-fs:420288,snare_drum,tag loop
-fs:420289,snare_drum,tag loop
-fs:420290,snare_drum,tag loop
-fs:420291,snare_drum,tag loop
-fs:420292,snare_drum,tag loop
-fs:423721,snare_drum,tag loop
-fs:423722,snare_drum,tag loop
-fs:423723,snare_drum,tag loop
-fs:423724,snare_drum,tag loop
-fs:423725,snare_drum,tag loop
-fs:423726,snare_drum,tag loop
-fs:423727,snare_drum,tag loop
-fs:423728,snare_drum,tag loop
-fs:423729,snare_drum,tag loop
-fs:423730,snare_drum,tag loop
-fs:423739,snare_drum,tag loop
-fs:423740,snare_drum,tag loop
-fs:423742,snare_drum,tag loop
-fs:423743,snare_drum,tag loop
-fs:423744,snare_drum,tag loop
-fs:423745,snare_drum,tag loop
-fs:431907,snare_drum,"tag drum-loop,loop"
-fs:432386,snare_drum,"tag drum-loop,loop"
-fs:432387,snare_drum,"tag drum-loop,loop"
-fs:432388,snare_drum,"tag drum-loop,loop"
-fs:432389,snare_drum,"tag drum-loop,loop"
-fs:432390,snare_drum,"tag drum-loop,loop"
-fs:432391,snare_drum,"tag drum-loop,loop"
-fs:432392,snare_drum,"tag drum-loop,loop"
-fs:432393,snare_drum,"tag drum-loop,loop"
-fs:432394,snare_drum,"tag drum-loop,loop"
-fs:432395,snare_drum,"tag drum-loop,loop"
-fs:432396,snare_drum,"tag drum-loop,loop"
-fs:432397,snare_drum,"tag drum-loop,loop"
-fs:432399,snare_drum,"tag drum-loop,loop"
-fs:432400,snare_drum,"tag drum-loop,loop"
-fs:432403,snare_drum,"tag drum-loop,loop"
-fs:432404,snare_drum,"tag drum-loop,loop"
-fs:488001,snare_drum,tag loop
-fs:506602,snare_drum,"tag drumloop,loop"
-fs:506679,snare_drum,"tag drumloop,loop"
-fs:506930,snare_drum,"tag drumloop,loop"
-fs:554147,snare_drum,"tag drum-loop,loop"
-fs:574479,snare_drum,tag loops
-fs:664039,snare_drum,tag loop
-fs:673466,snare_drum,tag loop
 fs:685316,snare_drum,uploader gen_ai_preference no-gen-ai
-fs:702839,snare_drum,"tag drumloop,loop"
-fs:702840,snare_drum,"tag drumloop,loop"
-fs:708828,snare_drum,tag loop
-fs:708833,snare_drum,tag loop
-fs:708834,snare_drum,tag loop
-fs:727660,snare_drum,"tag drum-loop,loop"
-fs:751106,snare_drum,"tag drumloop,loop"
-fs:798396,snare_drum,tag loop
-fs:798778,snare_drum,tag loop
-fs:801446,snare_drum,tag loop
-fs:805463,snare_drum,tag loop
-fs:806098,snare_drum,tag loop
-fs:806924,snare_drum,tag loop
-fs:807472,snare_drum,tag loop
-fs:807954,snare_drum,tag loop
 fs:809678,snare_drum,uploader gen_ai_preference no-gen-ai
 fs:809694,snare_drum,uploader gen_ai_preference no-gen-ai
 fs:809696,snare_drum,uploader gen_ai_preference no-gen-ai
@@ -451,38 +271,10 @@ fs:809825,snare_drum,uploader gen_ai_preference no-gen-ai
 fs:809828,snare_drum,uploader gen_ai_preference no-gen-ai
 fs:809830,snare_drum,uploader gen_ai_preference no-gen-ai
 fs:809832,snare_drum,uploader gen_ai_preference no-gen-ai
-fs:813013,snare_drum,tag loop
-fs:813615,snare_drum,tag loop
-fs:814324,snare_drum,tag loop
-fs:815679,snare_drum,tag loop
-fs:815983,snare_drum,tag loop
-fs:815986,snare_drum,tag loop
-fs:816420,snare_drum,tag loop
-fs:816596,snare_drum,tag loop
-fs:816704,snare_drum,tag loop
-fs:816911,snare_drum,tag loop
-fs:817017,snare_drum,tag loop
-fs:819563,snare_drum,"tag drum-loop,loop"
-fs:819564,snare_drum,"tag drum-loop,loop"
-fs:819565,snare_drum,"tag drum-loop,loop"
-fs:819566,snare_drum,"tag drum-loop,loop"
-fs:819568,snare_drum,"tag drum-loop,loop"
-fs:819569,snare_drum,"tag drum-loop,loop"
-fs:819570,snare_drum,"tag drum-loop,loop"
-fs:819571,snare_drum,"tag drum-loop,loop"
-fs:819572,snare_drum,"tag drum-loop,loop"
-fs:824664,snare_drum,tag loop
-fs:825248,snare_drum,tag loop
 fs:125978,tabla,already listed under sitar
 fs:125979,tabla,already listed under sitar
 fs:125980,tabla,already listed under flute
 fs:126012,tabla,uploader gen_ai_preference no-gen-ai
-fs:147813,tabla,tag loop
-fs:147814,tabla,tag loop
-fs:151176,tabla,tag loop
-fs:178176,tabla,tag loop
-fs:20544,tabla,tag loop
-fs:242591,tabla,tag loop
 fs:330350,tabla,already listed under sitar
 fs:36183,tabla,license sampling+
 fs:36184,tabla,license sampling+
@@ -522,31 +314,23 @@ fs:36217,tabla,license sampling+
 fs:36218,tabla,license sampling+
 fs:36219,tabla,license sampling+
 fs:36220,tabla,license sampling+
-fs:362789,tabla,tag drum-loop
 fs:396460,tabla,already listed under sitar
-fs:429538,tabla,tag loop
-fs:467333,tabla,tag loop
-fs:467334,tabla,tag loop
-fs:467335,tabla,tag loop
-fs:467336,tabla,tag loop
-fs:467337,tabla,tag loop
-fs:467338,tabla,tag loop
-fs:467339,tabla,tag loop
-fs:506117,tabla,tag loop
-fs:506118,tabla,tag loop
-fs:506119,tabla,tag loop
+fs:429538,tabla,already listed under acoustic_guitar
+fs:467333,tabla,already listed under darbuka
+fs:467334,tabla,already listed under darbuka
+fs:467335,tabla,already listed under darbuka
+fs:467336,tabla,already listed under darbuka
+fs:467337,tabla,already listed under darbuka
+fs:467338,tabla,already listed under darbuka
+fs:467339,tabla,already listed under darbuka
 fs:532294,tabla,already listed under sitar
-fs:580663,tabla,tag drum-loop
-fs:629750,tabla,"tag loop,loopable"
-fs:74706,tabla,tag loop
-fs:819801,tabla,"tag loop,loops"
-fs:854596,tabla,"tag drumloop,loop"
-fs:87312,tabla,"tag loop,loopable"
-fs:87313,tabla,"tag loop,loopable"
-fs:87314,tabla,"tag loop,loopable"
-fs:87318,tabla,tag loop
-fs:87319,tabla,tag loop
-fs:87320,tabla,tag loop
+fs:629750,tabla,uploader gen_ai_preference no-gen-ai
+fs:87312,tabla,uploader gen_ai_preference no-gen-ai
+fs:87313,tabla,uploader gen_ai_preference no-gen-ai
+fs:87314,tabla,uploader gen_ai_preference no-gen-ai
+fs:87318,tabla,uploader gen_ai_preference no-gen-ai
+fs:87319,tabla,uploader gen_ai_preference no-gen-ai
+fs:87320,tabla,uploader gen_ai_preference no-gen-ai
 wc:158942154,tabla,license by-sa
 wc:42521985,tabla,license by-sa
 wc:43536414,tabla,license by-sa
@@ -559,11 +343,7 @@ wc:84701047,tabla,already listed under sitar
 fs:120106,violin,uploader gen_ai_preference no-gen-ai
 fs:371579,violin,already listed under erhu
 fs:372072,violin,already listed under erhu
-fs:516209,violin,tag loop
-fs:516443,violin,tag loop
-fs:518568,violin,tag loop
 fs:685582,violin,uploader gen_ai_preference no-gen-ai
 fs:723522,violin,already listed under flute
 fs:729385,violin,already listed under flute
-fs:865575,violin,"tag drum-loop,loop"
-fs:865576,violin,tag loop
+fs:865576,violin,already listed under flute

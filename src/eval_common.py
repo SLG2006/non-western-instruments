@@ -19,7 +19,7 @@ MODELS = ("panns_cnn14", "beats")
 MODEL_SAMPLE_RATE = {"panns_cnn14": 32000, "beats": 16000}
 TRADITION_ORDER = ["chinese", "andean", "middle_east", "control", "western"]
 Z95 = 1.959963984540054
-SOURCE_BY_PREFIX = {"fs": "freesound", "wc": "commons", "zn": "zenodo", "mu": "musician"}
+SOURCE_BY_PREFIX = {"fs": "freesound", "wc": "commons", "zn": "zenodo", "mu": "musician", "ds": "dataset"}
 
 
 def source_of(candidate_id):

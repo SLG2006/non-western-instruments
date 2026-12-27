@@ -3,7 +3,8 @@
 
   .venv/bin/python src/build_release.py [--version 1.0.1] [--dry-run]
 
-Release content (decided 2026-11-19): audio for the usable clips only (human pass-1 label, solo, confident);
+Release content (decided 2026-11-19): audio for the usable clips only (human pass-1 label, solo, confident),
+and only under an accepted license: evaluation_only audio (config/licenses.json) is never copied;
 labels for all cut clips; split licensing (labels, metadata and splits under CC BY-NC 4.0; each clip keeps
 its original license and carries a credit line that says it was changed). Output:
 
@@ -83,12 +84,15 @@ def build(version, dry_run=False):
     for f in sorted(glob.glob(str(root / "data" / "candidates" / "*.csv"))):
         for r in C.read_csv(f):
             cand.setdefault(r["candidate_id"], r)
+    accept = set(C.cfg("licenses")["accept"])
+    released = {c for c in usable if clips[c]["license_code"] in accept}
+    print(f"{len(usable) - len(released)} usable clips kept out of the release (evaluation only)")
     wc = {r["candidate_id"]: r for r in C.read_csv(root / "data" / "commons_authors.csv")}
-    missing_wc = sorted({clips[c]["candidate_id"] for c in usable if clips[c]["candidate_id"].startswith("wc:")} - set(wc))
+    missing_wc = sorted({clips[c]["candidate_id"] for c in released if clips[c]["candidate_id"].startswith("wc:")} - set(wc))
     if missing_wc:
         raise SystemExit(f"Commons author metadata missing for {missing_wc}: run scripts/scout.py --commons-authors")
     ext = {r["record_url"]: r for r in C.read_csv(root / "data" / "external_sources.csv")}
-    missing_ext = sorted({cand[clips[c]["candidate_id"]]["source_url"] for c in usable
+    missing_ext = sorted({cand[clips[c]["candidate_id"]]["source_url"] for c in released
                           if source_of(clips[c]["candidate_id"]) == "zenodo"} - set(ext))
     if missing_ext:
         raise SystemExit(f"authors missing for {missing_ext}: add them to data/external_sources.csv")
@@ -96,7 +100,7 @@ def build(version, dry_run=False):
         raise SystemExit("data/splits.csv does not match the usable labels")
 
     rows = []
-    for c in sorted(usable):
+    for c in sorted(released):
         m, k = clips[c], cand[clips[c]["candidate_id"]]
         src = source_of(m["candidate_id"])
         source_url, source_title = k["source_url"], ""
@@ -159,10 +163,11 @@ def build(version, dry_run=False):
     for ps in ("1", "2"):
         write(f"labels_pass{ps}.csv",
               [{**l, "searched_as": clips[l["clip_id"]]["instrument"],
-                "audio_released": "yes" if l["clip_id"] in usable else "no"}
+                "audio_released": "yes" if l["clip_id"] in released else "no"}
                for l in sorted(labels, key=lambda x: x["clip_id"]) if l["pass"] == ps], lab_cols)
-    write("splits.csv", sorted(C.read_csv(C.p("splits")), key=lambda x: x["clip_id"]),
-          ["clip_id", "instrument", "source_group", "split"])
+    write("splits.csv", [{**s, "audio_released": "yes" if s["clip_id"] in released else "no"}
+                         for s in sorted(C.read_csv(C.p("splits")), key=lambda x: x["clip_id"])],
+          ["clip_id", "instrument", "source_group", "split", "audio_released"])
     with open(out / "CREDITS.md", "w", encoding="utf-8") as f:
         f.write("# Credits\n\nEvery clip is an excerpt of a recording by the author named below. The clips were "
                 "changed as stated in each line.\n\n")

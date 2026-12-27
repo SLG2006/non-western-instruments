@@ -3,7 +3,7 @@
   "sample_rate": null,
   "min_source_seconds": 5.0,
   "max_source_seconds": 900.0,
-  "max_clips_per_source": 3,
+  "max_clips_per_source": 6,
   "max_clips_per_group": 12,
   "max_clips_per_instrument": 999,
   "min_clips_per_instrument": 20,
@@ -11,7 +11,9 @@
   "silence_floor_dbfs": -45.0,
   "relabel_fraction": 0.1,
   "seed": 13,
-  "reject_tags": [
+  "reject_tags": [],
+  "group_cap_skips_rejected": true,
+  "loop_tags": [
     "loop",
     "loops",
     "drum-loop",

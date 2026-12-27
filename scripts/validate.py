@@ -19,12 +19,12 @@ import common as C
 
 SOURCE_HOSTS = {"freesound": {"freesound.org", "www.freesound.org"},
                 "commons": {"commons.wikimedia.org"},
-                "zenodo": {"zenodo.org"}, "musician": set()}
+                "zenodo": {"zenodo.org"}, "musician": set(), "dataset": {"github.com"}}
 DOWNLOAD_HOSTS = {"freesound": {"cdn.freesound.org", "freesound.org", "www.freesound.org"},
                   "commons": {"upload.wikimedia.org"},
-                  "zenodo": {"zenodo.org"}, "musician": set()}
-ID_PREFIX = {"freesound": "fs", "commons": "wc", "zenodo": "zn", "musician": "mu"}
-ID_RE = re.compile(r"^(fs|wc|zn|mu):\d+$")
+                  "zenodo": {"zenodo.org"}, "musician": set(), "dataset": {"github.com"}}
+ID_PREFIX = {"freesound": "fs", "commons": "wc", "zenodo": "zn", "musician": "mu", "dataset": "ds"}
+ID_RE = re.compile(r"^(fs|wc|zn|mu|ds):\d+$")
 STAGES = ["candidates", "approved", "clips", "queue", "labels", "splits", "results"]
 
 
@@ -74,7 +74,7 @@ def check_candidates(rep):
         for n, r in enumerate(C.read_csv(f), start=2):
             w = f"{f.name} row {n} ({r['candidate_id']})"
             if not ID_RE.match(r["candidate_id"]):
-                rep.err(w, "candidate_id must look like fs:123, wc:123, zn:123 or mu:123")
+                rep.err(w, "candidate_id must look like fs:123, wc:123, zn:123, mu:123 or ds:123")
             if r["candidate_id"] in seen:
                 rep.err(w, "duplicate candidate_id")
             seen.add(r["candidate_id"])
@@ -139,7 +139,7 @@ def check_approved(rep):
         code, dec = r["license_code"], human.get(r["candidate_id"])
         if dec == "reject":
             rep.err(w, "human decision is reject")
-        elif code in lic["accept"]:
+        elif code in lic["accept"] or code in lic.get("evaluation_only", []):
             if r["decided_by"] not in ("rule", "human"):
                 rep.err(w, "decided_by must be rule or human")
         elif code in lic["needs_human"]:
@@ -164,6 +164,9 @@ def check_clips(rep):
     pc = C.cfg("pipeline")
     approved = {r["candidate_id"]: r for r in C.read_csv(C.p("approved"))}
     ids, shas, per_src, per_group = set(), {}, Counter(), Counter()
+    skip = set()  # heard and not usable: does not count toward the uploader cap
+    if pc.get("group_cap_skips_rejected"):
+        skip = {r["clip_id"] for r in C.read_csv(C.p("labels")) if r["pass"] == "1"} - set(usable_clips())
     for n, r in enumerate(C.read_csv(f), start=2):
         w = f"clips_manifest.csv row {n} ({r['clip_id']})"
         if r["clip_id"] in ids:
@@ -177,7 +180,7 @@ def check_clips(rep):
                 if a[col] != r[col]:
                     rep.err(w, f"{col} differs from approved.csv")
         per_src[r["candidate_id"]] += 1
-        per_group[(r["instrument"], r["source_group"])] += 1
+        per_group[(r["instrument"], r["source_group"])] += r["clip_id"] not in skip
         path = C.root() / r["path"]
         if not path.is_file():
             rep.err(w, f"file missing: {r['path']}")

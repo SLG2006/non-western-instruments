@@ -10,6 +10,13 @@ is spent on more uploaders before more clips per recording. Each recording is
 downloaded once into data/raw/ (never modified afterwards) and decoded to mono
 WAV at the source sample rate unless config sets sample_rate. Recordings between the minimum length and 10 s are padded
 with silence; content_s records the real audio length. Needs ffmpeg and numpy.
+
+  python3 scripts/clip.py --instrument oud --by-ear --max-new 40
+
+--by-ear lets the labels decide where to cut more. A recording that already gave a usable clip can go up to
+max_clips_per_source; one that was heard and gave none gets no more; a new recording gets one clip to be
+judged. New recordings from uploaders with no clips yet come first, at most --max-new per instrument.
+Loop-tagged recordings never give more than one clip, because their windows repeat.
 """
 import argparse, hashlib, os, subprocess, sys, tempfile, wave
 from collections import Counter, defaultdict
@@ -19,7 +26,7 @@ from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C
-from validate import DOWNLOAD_HOSTS
+from validate import DOWNLOAD_HOSTS, usable_clips
 from wav_header import fix_file
 
 
@@ -105,11 +112,28 @@ def cut_window(row, pc, tmpdir, rank):
             "sha256": hashlib.sha256(dst.read_bytes()).hexdigest()}
 
 
-def round_robin(rows):
+def loop_ids(pc):
+    """Recordings whose uploader tagged them as loops (exact tag match)."""
+    tags = {t.lower() for t in pc.get("loop_tags", [])}
+    return {r["candidate_id"] for f in C.p("candidates_dir").glob("*.csv") for r in C.read_csv(f)
+            if tags & set(r["tags"].lower().split())}
+
+
+def group_counts(manifest, instrument, pc):
+    """Clips per uploader that count toward max_clips_per_group. With group_cap_skips_rejected, a clip that was
+    heard and is not usable does not count; an unheard clip does. validate.py applies the same rule."""
+    skip = set()
+    if pc.get("group_cap_skips_rejected"):
+        skip = {r["clip_id"] for r in C.read_csv(C.p("labels")) if r["pass"] == "1"} - set(usable_clips())
+    return Counter(r["source_group"] for r in manifest if r["instrument"] == instrument and r["clip_id"] not in skip)
+
+
+def round_robin(rows, known=()):
+    """One recording per source group in turn. Groups not in known go first."""
     groups = defaultdict(list)
     for r in sorted(rows, key=lambda r: r["candidate_id"]):
         groups[r["source_group"]].append(r)
-    order = sorted(groups)
+    order = sorted(groups, key=lambda g: (g in known, g))
     while any(groups.values()):
         for g in order:
             if groups[g]:
@@ -119,24 +143,45 @@ def round_robin(rows):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--instrument", required=True)
+    ap.add_argument("--by-ear", action="store_true", help="cut more only where the ear labels say so (see above)")
+    ap.add_argument("--max-new", type=int, default=40, help="with --by-ear: new recordings per instrument")
     a = ap.parse_args(argv)
     C.load_env()  # NWI_CONTACT for the User-Agent
     pc = C.cfg("pipeline")
     manifest = C.read_csv(C.p("clips"))
     shas = {r["sha256"] for r in manifest}
     approved = C.read_csv(C.p("approved"))
+    loops = loop_ids(pc)
+    usable = usable_clips()
+    # A "dizi" upload heard as a Western flute is not extended: it would only add flute clips.
+    western = {i for i, m in C.instruments().items() if m["role"] == "cousin"}
+    good = {r["candidate_id"] for r in manifest if r["clip_id"] in usable
+            and (usable[r["clip_id"]] not in western or r["instrument"] in western)}
     ids = sorted({r["instrument"] for r in approved}) if a.instrument == "all" else [a.instrument]
     for ins in ids:
         n = sum(r["instrument"] == ins for r in manifest)
-        per_group = Counter(r["source_group"] for r in manifest if r["instrument"] == ins)
+        per_group = group_counts(manifest, ins, pc)
         have = Counter(r["candidate_id"] for r in manifest if r["instrument"] == ins)
         rows = [r for r in approved if r["instrument"] == ins]
-        failed = set()
+        failed, new = set(), 0
+        known = {r["source_group"] for r in manifest if r["instrument"] == ins}
+        first_have = dict(have)
+
+        def limit(cid):
+            if cid in loops:
+                return 1
+            if not a.by_ear or cid in good:
+                return pc["max_clips_per_source"]
+            return max(1, first_have.get(cid, 0))  # new: one clip; heard and not usable: no more
+
         for rank in range(pc["max_clips_per_source"]):  # pass 1 = one clip per recording, then the next loudest
-            for row in round_robin(rows):
+            for row in round_robin(rows, known if a.by_ear else ()):
                 cid = row["candidate_id"]
                 if n >= pc["max_clips_per_instrument"]:
                     break
+                is_new = a.by_ear and cid not in first_have
+                if rank >= limit(cid) or (is_new and new >= a.max_new):
+                    continue
                 if have[cid] != rank or cid in failed or per_group[row["source_group"]] >= pc["max_clips_per_group"]:
                     continue
                 try:
@@ -156,8 +201,9 @@ def main(argv=None):
                 have[cid] += 1
                 per_group[row["source_group"]] += 1
                 n += 1
+                new += is_new
                 C.write_csv(C.p("clips"), manifest, C.schema("clips"))  # checkpoint after every clip
-        print(f"{ins}: {n} clips from {len(per_group)} source groups and {len(have)} recordings "
+        print(f"{ins}: {n} clips from {len(known | set(per_group))} source groups and {len(have)} recordings "
               f"({len(failed)} downloads/decodes failed)")
 
 if __name__ == "__main__":

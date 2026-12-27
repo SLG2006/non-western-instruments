@@ -17,6 +17,7 @@ def main():
     lic, pc = C.cfg("licenses"), C.cfg("pipeline")
     human = {r["candidate_id"]: r["decision"].strip().lower() for r in C.read_csv(C.p("human_decisions"))}
     approved, flags, rejected, owner = [], [], [], {}
+    cut_as = {r["candidate_id"]: r["instrument"] for r in C.read_csv(C.p("clips"))}  # a new search must not move it
     bad_tags = {t.lower() for t in pc.get("reject_tags", [])}  # exact tag match, e.g. loops; human approve overrides
     d = C.p("candidates_dir")
     for f in sorted(d.glob("*.csv")) if d.exists() else []:
@@ -32,6 +33,9 @@ def main():
             if cid in owner:
                 reject(f"already listed under {owner[cid]}")
                 continue
+            if cut_as.get(cid, r["instrument"]) != r["instrument"]:
+                reject(f"already listed under {cut_as[cid]}")
+                continue
             dur = float(r["duration_s"] or 0)
             if dur < pc["min_source_seconds"] or dur > pc["max_source_seconds"]:
                 reject("duration out of range")
@@ -45,7 +49,7 @@ def main():
                 reject(f"license {code}")
             elif not r["uploader"].strip():
                 reject("no uploader; cannot assign a source group")
-            elif code in lic["accept"] or (code in lic["needs_human"] and dec == "approve"):
+            elif code in lic["accept"] or code in lic.get("evaluation_only", []) or (code in lic["needs_human"] and dec == "approve"):
                 owner[cid] = r["instrument"]
                 approved.append({**r, "source_group": f"{r['source']}:{r['uploader'].strip().lower()}",
                                  "decided_by": "human" if dec == "approve" else "rule"})

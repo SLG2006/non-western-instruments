@@ -19,7 +19,11 @@
    ],
    "freesound_queries": [
     "erhu",
-    "二胡"
+    "二胡",
+    "chinese violin",
+    "chinese fiddle",
+    "er hu",
+    "huqin"
    ],
    "commons_queries": [
     "erhu",
@@ -46,7 +50,13 @@
    "freesound_queries": [
     "pipa lute",
     "chinese pipa",
-    "琵琶"
+    "琵琶",
+    "chinese lute",
+    "pi pa",
+    {
+     "query": "pipa",
+     "filter": "tag:pipa"
+    }
    ],
    "commons_queries": [
     "pipa",
@@ -74,7 +84,16 @@
    "freesound_queries": [
     "dizi flute",
     "chinese bamboo flute",
-    "笛子"
+    "笛子",
+    "chinese flute",
+    "bamboo flute china",
+    "di zi",
+    "qudi",
+    "bangdi",
+    {
+     "query": "dizi",
+     "filter": "tag:dizi"
+    }
    ],
    "commons_queries": [
     "dizi flute",
@@ -102,7 +121,11 @@
    "freesound_queries": [
     "guzheng",
     "gu zheng",
-    "古筝"
+    "古筝",
+    "chinese zither",
+    "chinese harp",
+    "guzeng",
+    "古箏"
    ],
    "commons_queries": [
     "guzheng",
@@ -131,7 +154,12 @@
     "charango solo",
     "ronroco",
     "walaycho",
-    "hualaycho"
+    "hualaycho",
+    "huayno",
+    "charanguito",
+    "musica andina",
+    "altiplano",
+    "andean strings"
    ],
    "commons_queries": [
     "charango",
@@ -164,7 +192,12 @@
     "quena solo",
     "quena andina",
     "flauta andina",
-    "kena"
+    "kena",
+    "quenacho",
+    "kenacho",
+    "bolivian flute",
+    "peruvian flute",
+    "qina"
    ],
    "commons_queries": [
     "quena",
@@ -195,7 +228,13 @@
     "zampoña",
     "zampona",
     "antara panpipe",
-    "andean panpipe"
+    "andean panpipe",
+    "sikuri",
+    "sikus",
+    "zampoñas",
+    "andean pan flute",
+    "peruvian pan flute",
+    "bolivian panpipe"
    ],
    "commons_queries": [
     "siku",
@@ -232,7 +271,12 @@
     "bombo argentino",
     "bombo criollo",
     "bombo chacarera",
-    "bombo folklore"
+    "bombo folklore",
+    "chacarera",
+    "legüero",
+    "leguero",
+    "malambo",
+    "zamba argentina"
    ],
    "commons_queries": [
     "bombo legüero",
@@ -269,7 +313,12 @@
     {
      "query": "oud",
      "filter": "tag:oud"
-    }
+    },
+    "arabic lute",
+    "turkish lute",
+    "taqsim",
+    "taksim",
+    "takht"
    ],
    "commons_queries": [
     "oud music",
@@ -299,7 +348,20 @@
     "ney flute",
     "nay flute",
     "ney turkish",
-    "ney arabic"
+    "ney arabic",
+    "arabic flute",
+    "turkish flute",
+    "sufi flute",
+    "persian ney",
+    "nai flute",
+    {
+     "query": "ney",
+     "filter": "tag:ney"
+    },
+    {
+     "query": "nay",
+     "filter": "tag:nay"
+    }
    ],
    "commons_queries": [
     "ney flute",
@@ -327,7 +389,14 @@
    "freesound_queries": [
     "qanun",
     "kanun instrument",
-    "qanoun"
+    "qanoun",
+    "arabic zither",
+    "turkish zither",
+    "kanoun",
+    {
+     "query": "kanun",
+     "filter": "tag:kanun"
+    }
    ],
    "commons_queries": [
     "qanun",

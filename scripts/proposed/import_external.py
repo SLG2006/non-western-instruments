@@ -30,7 +30,7 @@ import common as C
 
 AUDIO = {".wav", ".flac", ".mp3", ".ogg", ".opus", ".m4a", ".aac", ".aif", ".aiff"}
 SHEET = ["use", "file", "instrument", "performer", "title", "source", "record_url", "license_url", "duration_s", "sha256"]
-PREFIX = {"zenodo": "zn", "musician": "mu"}
+PREFIX = {"zenodo": "zn", "musician": "mu", "dataset": "ds"}
 
 
 def folder(batch):
@@ -99,12 +99,12 @@ def do_import(a):
         if base not in p.parents or not p.is_file():
             bad("file not found in this batch"); continue
         if src not in PREFIX:
-            bad("source must be zenodo or musician"); continue
+            bad(f"source must be one of {sorted(PREFIX)}"); continue
         if r["instrument"] not in inst:
             bad(f"unknown instrument {r['instrument']!r}"); continue
         if not who:
             bad("performer is empty (needed for the split)")
-        if code not in lic["accept"]:
+        if code not in lic["accept"] + lic.get("evaluation_only", []):
             bad(f"license {code!r} is not accepted")
         h, dur = sha(p), duration(p)
         if h != r["sha256"]:
@@ -124,6 +124,12 @@ def do_import(a):
             page = r["record_url"]
             # Names the file inside the record. clip.py reads the local copy and never fetches it.
             dl = f"{page.rstrip('/')}/files/{quote(r['file'])}"
+        elif src == "dataset":
+            u = urlparse(r["record_url"])
+            if u.scheme != "https" or u.hostname != "github.com" or not re.match(r"^/[\w.-]+/[\w.-]+$", u.path):
+                bad("record_url must be the https://github.com/<owner>/<repo> page")
+            page = r["record_url"]
+            dl = f"{page}/{quote(r['file'])}"  # a name, not a real link: clip.py reads the local copy
         else:
             k = consents.get(r["performer"].strip().lower())
             if not k:

@@ -77,7 +77,7 @@ def test_table_counts_each_source(project):
     rows = {r["instrument"]: r for r in dataset_table.build()}
     assert rows["pipa"]["src_zenodo"] == rows["quena"]["src_musician"] == rows["erhu"]["src_freesound"] == 1
     assert sum(r["src_commons"] for r in rows.values()) == 0
-    assert "| 1 / 0 / 1 / 1 |" in dataset_table.render(list(rows.values()))
+    assert "| 1 / 0 / 1 / 1 / 0 |" in dataset_table.render(list(rows.values()))
 
 
 def test_release_credits(project):

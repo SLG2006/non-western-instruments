@@ -89,6 +89,8 @@ def normalize_license(raw: str) -> str:
     s = str(raw or "").lower().strip()
     if not s:
         return "unknown"
+    if s.startswith("evaluation-only"):
+        return "evaluation-only"
     if "sampling" in s:
         return "sampling+"
     if "publicdomain/zero" in s or re.match(r"^cc[ -]?0", s) or "creative commons 0" in s:
