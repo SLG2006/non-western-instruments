@@ -18,10 +18,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C
 
 SOURCE_HOSTS = {"freesound": {"freesound.org", "www.freesound.org"},
-                "commons": {"commons.wikimedia.org"}}
+                "commons": {"commons.wikimedia.org"},
+                "zenodo": {"zenodo.org"}, "musician": set()}
 DOWNLOAD_HOSTS = {"freesound": {"cdn.freesound.org", "freesound.org", "www.freesound.org"},
-                  "commons": {"upload.wikimedia.org"}}
-ID_RE = re.compile(r"^(fs|wc):\d+$")
+                  "commons": {"upload.wikimedia.org"},
+                  "zenodo": {"zenodo.org"}, "musician": set()}
+ID_PREFIX = {"freesound": "fs", "commons": "wc", "zenodo": "zn", "musician": "mu"}
+ID_RE = re.compile(r"^(fs|wc|zn|mu):\d+$")
 STAGES = ["candidates", "approved", "clips", "queue", "labels", "splits", "results"]
 
 
@@ -71,17 +74,25 @@ def check_candidates(rep):
         for n, r in enumerate(C.read_csv(f), start=2):
             w = f"{f.name} row {n} ({r['candidate_id']})"
             if not ID_RE.match(r["candidate_id"]):
-                rep.err(w, "candidate_id must look like fs:123 or wc:123")
+                rep.err(w, "candidate_id must look like fs:123, wc:123, zn:123 or mu:123")
             if r["candidate_id"] in seen:
                 rep.err(w, "duplicate candidate_id")
             seen.add(r["candidate_id"])
             if r["source"] not in SOURCE_HOSTS:
-                rep.err(w, f"source must be freesound or commons, got {r['source']!r}")
+                rep.err(w, f"source must be one of {sorted(SOURCE_HOSTS)}, got {r['source']!r}")
                 continue
-            if _host(r["source_url"]) not in SOURCE_HOSTS[r["source"]]:
-                rep.err(w, f"source_url is not an https {r['source']} URL")
-            if _host(r["download_url"]) not in DOWNLOAD_HOSTS[r["source"]]:
-                rep.err(w, f"download_url host not allowed for {r['source']}")
+            if r["candidate_id"].split(":")[0] != ID_PREFIX[r["source"]]:
+                rep.err(w, f"candidate_id prefix does not match source {r['source']}")
+            if r["source"] == "musician":
+                if r["source_url"] != f"consent:{r['candidate_id']}":
+                    rep.err(w, "source_url must be consent:<candidate_id>")
+                if not r["download_url"].startswith(f"consent:{r['candidate_id']}/"):
+                    rep.err(w, "download_url must start with consent:<candidate_id>/")
+            else:
+                if _host(r["source_url"]) not in SOURCE_HOSTS[r["source"]]:
+                    rep.err(w, f"source_url is not an https {r['source']} URL")
+                if _host(r["download_url"]) not in DOWNLOAD_HOSTS[r["source"]]:
+                    rep.err(w, f"download_url host not allowed for {r['source']}")
             if r["instrument"] != f.stem:
                 rep.err(w, f"instrument {r['instrument']!r} does not match file name")
             if C.normalize_license(r["license_raw"]) != r["license_code"]:

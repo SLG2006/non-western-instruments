@@ -3,7 +3,10 @@
 
 A source group goes entirely to one side, across all instruments, so no
 uploader's recordings leak from train to test. Greedy and seeded: each group
-goes to the side that leaves the instruments most balanced.
+goes to the side that leaves the instruments most balanced. Clips heard as one
+instrument but found under another (flute recordings uploaded as dizi) are also
+balanced, so they do not all land on one side (added 2026-12-27, before any
+result on the larger dataset).
 """
 import random, sys
 from collections import Counter, defaultdict
@@ -21,6 +24,7 @@ def main():
     by_group = defaultdict(Counter)
     for c, lab in usable.items():
         by_group[clips[c]["source_group"]][lab] += 1
+        by_group[clips[c]["source_group"]][(lab, clips[c]["instrument"])] += 1
     rng = random.Random(pc["seed"])
     order = sorted(by_group)
     rng.shuffle(order)

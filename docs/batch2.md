@@ -4,8 +4,10 @@ Goal: grow from 256 usable non-Western clips (dataset v1.0.1) toward 800, with m
 
 ## Decisions
 - The cap of 60 clips per instrument is lifted. The caps of 3 clips per recording and 12 per uploader stay.
-- 356 new clips were cut on 2026-12-26: sitar 136, tabla 109, darbuka 51, erhu 29, dizi 23, guzheng 8. Santiago is labeling them.
+- 356 new clips were cut on 2026-12-26: sitar 136, tabla 109, darbuka 51, erhu 29, dizi 23, guzheng 8. Santiago labeled them.
 - No audio model proposes or checks labels, because audio models are what the project tests.
+- Labeling is done (2026-12-27). 162 of the 356 clips were re-checked blind, by a fixed rule: answered within 3 seconds, or in conflict with the November label of the same recording. 136 answers did not change. The first answers are in git history and the rule is in `scripts/proposed/recheck_fast.py`.
+- The split now also balances clips heard as one instrument but uploaded as another. In v1.0.1, 20 of 24 flute test clips were dizi uploads. Decided before any result on the new data.
 - Two new sources: Zenodo datasets and recordings from musicians with written consent.
 - The Internet Archive was surveyed. It has almost nothing usable for the thin instruments (`data/source_survey/`).
 

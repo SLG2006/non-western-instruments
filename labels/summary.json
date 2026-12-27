@@ -1,30 +1,30 @@
 {
- "labelled_pass1": 806,
- "total_clips": 806,
+ "labelled_pass1": 1171,
+ "total_clips": 1171,
  "dropped": {
-  "not_solo": 34,
-  "not_confident": 21,
-  "reject": 310,
+  "not_solo": 42,
+  "not_confident": 23,
+  "reject": 544,
   "unsure": 9
  },
  "usable": {
   "erhu": {
-   "clips": 25,
-   "source_groups": 12,
+   "clips": 32,
+   "source_groups": 13,
    "meets_minimum": true
   },
   "pipa": {
-   "clips": 7,
-   "source_groups": 3,
+   "clips": 18,
+   "source_groups": 4,
    "meets_minimum": false
   },
   "dizi": {
-   "clips": 25,
+   "clips": 34,
    "source_groups": 13,
    "meets_minimum": true
   },
   "guzheng": {
-   "clips": 25,
+   "clips": 28,
    "source_groups": 10,
    "meets_minimum": true
   },
@@ -49,9 +49,9 @@
    "meets_minimum": false
   },
   "oud": {
-   "clips": 15,
-   "source_groups": 7,
-   "meets_minimum": false
+   "clips": 23,
+   "source_groups": 10,
+   "meets_minimum": true
   },
   "ney": {
    "clips": 25,
@@ -64,27 +64,27 @@
    "meets_minimum": false
   },
   "darbuka": {
-   "clips": 32,
-   "source_groups": 14,
+   "clips": 55,
+   "source_groups": 18,
    "meets_minimum": true
   },
   "sitar": {
-   "clips": 15,
-   "source_groups": 15,
-   "meets_minimum": false
+   "clips": 41,
+   "source_groups": 21,
+   "meets_minimum": true
   },
   "tabla": {
-   "clips": 19,
-   "source_groups": 15,
-   "meets_minimum": false
+   "clips": 46,
+   "source_groups": 16,
+   "meets_minimum": true
   },
   "violin": {
-   "clips": 45,
-   "source_groups": 20,
+   "clips": 48,
+   "source_groups": 21,
    "meets_minimum": true
   },
   "flute": {
-   "clips": 48,
+   "clips": 52,
    "source_groups": 13,
    "meets_minimum": true
   },
