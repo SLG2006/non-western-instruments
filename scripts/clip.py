@@ -20,6 +20,7 @@ from urllib.request import Request, urlopen
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C
 from validate import DOWNLOAD_HOSTS
+from wav_header import fix_file
 
 
 def raw_path(row):
@@ -73,6 +74,7 @@ def decode(row, pc, tmpdir):
     full = Path(tmpdir) / "full.wav"
     rate = ["-ar", str(pc["sample_rate"])] if pc.get("sample_rate") else []  # null: keep the source rate
     ffmpeg("-i", str(download(row)), "-ac", "1", *rate, "-c:a", "pcm_s16le", str(full))
+    fix_file(full)
     with wave.open(str(full), "rb") as wf:
         sr = wf.getframerate()
         samples = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16)
@@ -95,6 +97,7 @@ def cut_window(row, pc, tmpdir, rank):
     dst.parent.mkdir(parents=True, exist_ok=True)
     ffmpeg("-ss", f"{start:.3f}", "-i", str(full), "-af", "apad", "-t", f"{clip_s}",
            "-ac", "1", "-ar", str(sr), "-c:a", "pcm_s16le", "-bitexact", str(dst))
+    fix_file(dst)  # plain PCM header, readable by every Python version
     return {"clip_id": f"{stem}_{rank}", "candidate_id": row["candidate_id"], "instrument": row["instrument"],
             "source_group": row["source_group"], "license_code": row["license_code"],
             "path": rel.as_posix(), "start_s": f"{start:.3f}", "duration_s": f"{clip_s:.1f}",

@@ -18,7 +18,7 @@ import eval_common as E  # noqa: E402
 import validate  # noqa: E402
 
 LICENSES = ["cc0", "pd", "by", "by-nc"]
-SOURCES = ["freesound", "commons"]
+SOURCES = ["freesound", "commons", "zenodo", "musician"]
 
 
 def build():
@@ -34,7 +34,7 @@ def build():
     for i, meta in ins.items():
         cs = by.get(i, [])
         lic = Counter(r["license_code"] for r in cs)
-        src = Counter("freesound" if r["candidate_id"].startswith("fs:") else "commons" for r in cs)
+        src = Counter(E.source_of(r["candidate_id"]) for r in cs)
         other = sorted(set(lic) - set(LICENSES))
         rows.append({
             "instrument": i, "tradition": meta["group"], "role": meta["role"], "family": meta["family"],
@@ -53,7 +53,7 @@ def build():
 
 
 def render(rows):
-    head = ("| instrument | usable (cut) | source groups | train / test | CC0 | PD | CC BY | CC BY-NC | Freesound / Commons | padded |\n"
+    head = ("| instrument | usable (cut) | source groups | train / test | CC0 | PD | CC BY | CC BY-NC | Freesound / Commons / Zenodo / Musicians | padded |\n"
             "|---|---|---|---|---|---|---|---|---|---|")
     out = [head]
     for trad in E.TRADITION_ORDER:
@@ -65,11 +65,11 @@ def render(rows):
             flag = "" if r["meets_min_20"] else " *"
             out.append(f"| {r['instrument']}{flag} | {r['usable']} ({r['clips_cut']}) | {r['source_groups']} | "
                        f"{r['train']} / {r['test']} | {r['lic_cc0']} | {r['lic_pd']} | {r['lic_by']} | {r['lic_by-nc']} | "
-                       f"{r['src_freesound']} / {r['src_commons']} | {r['padded']} |")
+                       f"{' / '.join(str(r[f'src_{k}']) for k in SOURCES)} | {r['padded']} |")
     tot = {k: sum(r[k] for r in rows) for k in ("usable", "clips_cut", "lic_cc0", "lic_pd", "lic_by", "lic_by-nc",
-                                                 "src_freesound", "src_commons", "padded")}
+                                                 *(f"src_{k}" for k in SOURCES), "padded")}
     out.append(f"| all 18 classes | {tot['usable']} ({tot['clips_cut']}) | | | {tot['lic_cc0']} | {tot['lic_pd']} | {tot['lic_by']} | "
-               f"{tot['lic_by-nc']} | {tot['src_freesound']} / {tot['src_commons']} | {tot['padded']} |")
+               f"{tot['lic_by-nc']} | {' / '.join(str(tot[f'src_{k}']) for k in SOURCES)} | {tot['padded']} |")
     out.append("")
     out.append("usable = human label, solo, confident (a clip counts for the instrument heard, not the one searched); "
                "cut = clips cut from recordings found under that instrument; * below 20 usable clips.")

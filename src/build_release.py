@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from eval_common import C  # noqa: E402
+from eval_common import C, source_of  # noqa: E402
 import validate  # noqa: E402
 
 PADDED_BELOW = 9.995
@@ -65,7 +65,9 @@ def credit_line(r):
         lic_text = "in the public domain"
     else:
         lic_text = f"licensed under {r['license_name']} ({r['license_url']})"
-    return f"\"{r['title']}\" by {r['author']} ({r['source_url']}), {lic_text}. {changes}"
+    where = r["source_url"] or "recorded by the performer and shared for this dataset with written consent"
+    of = f", from \"{r['source_title']}\"" if r["source_title"] else ""
+    return f"\"{r['title']}\"{of} by {r['author']} ({where}), {lic_text}. {changes}"
 
 
 def build(version, dry_run=False):
@@ -85,19 +87,31 @@ def build(version, dry_run=False):
     missing_wc = sorted({clips[c]["candidate_id"] for c in usable if clips[c]["candidate_id"].startswith("wc:")} - set(wc))
     if missing_wc:
         raise SystemExit(f"Commons author metadata missing for {missing_wc}: run scripts/scout.py --commons-authors")
+    ext = {r["record_url"]: r for r in C.read_csv(root / "data" / "external_sources.csv")}
+    missing_ext = sorted({cand[clips[c]["candidate_id"]]["source_url"] for c in usable
+                          if source_of(clips[c]["candidate_id"]) == "zenodo"} - set(ext))
+    if missing_ext:
+        raise SystemExit(f"authors missing for {missing_ext}: add them to data/external_sources.csv")
     if set(usable) != set(split):
         raise SystemExit("data/splits.csv does not match the usable labels")
 
     rows = []
     for c in sorted(usable):
         m, k = clips[c], cand[clips[c]["candidate_id"]]
-        src = "freesound" if m["candidate_id"].startswith("fs:") else "commons"
+        src = source_of(m["candidate_id"])
+        source_url, source_title = k["source_url"], ""
         if src == "commons":
             a = wc[m["candidate_id"]]
             author = a["artist"] or a["uploader"]
             name, url = license_of(a["license_short"] or k["license_raw"])
             if a["license_url"]:
                 url = a["license_url"]
+        elif src == "zenodo":  # credit the dataset's authors, not the split group name
+            author, source_title = ext[source_url]["author"], ext[source_url]["title"]
+            name, url = license_of(k["license_raw"])
+        elif src == "musician":  # the consent reference is internal, so it is not published as a URL
+            author, source_url = k["uploader"], ""
+            name, url = license_of(k["license_raw"])
         else:
             author = k["uploader"]
             name, url = license_of(k["license_raw"])
@@ -106,7 +120,7 @@ def build(version, dry_run=False):
         r = {"clip_id": c, "file": f"audio/{lab}/{c}.wav", "instrument": lab, "tradition": ins[lab]["group"],
              "role": ins[lab]["role"], "family": ins[lab]["family"], "searched_as": m["instrument"],
              "split": split[c]["split"], "split_group": m["source_group"],
-             "source": src, "source_id": m["candidate_id"], "source_url": k["source_url"], "title": k["title"],
+             "source": src, "source_id": m["candidate_id"], "source_url": source_url, "source_title": source_title, "title": k["title"],
              "author": author, "uploader": k["uploader"], "license_code": m["license_code"],
              "license_name": name, "license_url": url, "start_s": f"{start:.3f}",
              "end_s": f"{start + content:.3f}", "content_s": f"{content:.2f}",

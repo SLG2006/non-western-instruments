@@ -19,6 +19,15 @@ MODELS = ("panns_cnn14", "beats")
 MODEL_SAMPLE_RATE = {"panns_cnn14": 32000, "beats": 16000}
 TRADITION_ORDER = ["chinese", "andean", "middle_east", "control", "western"]
 Z95 = 1.959963984540054
+SOURCE_BY_PREFIX = {"fs": "freesound", "wc": "commons", "zn": "zenodo", "mu": "musician"}
+
+
+def source_of(candidate_id):
+    """Where a recording comes from, read from its id prefix. An unknown prefix stops the run."""
+    prefix = candidate_id.split(":", 1)[0]
+    if prefix not in SOURCE_BY_PREFIX:
+        raise SystemExit(f"unknown source prefix in {candidate_id!r}")
+    return SOURCE_BY_PREFIX[prefix]
 
 
 # ---------------------------------------------------------------- audio

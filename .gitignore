@@ -19,3 +19,4 @@ third_party/
 checkpoints/
 data/audioset/
 data/release/
+data/external/
