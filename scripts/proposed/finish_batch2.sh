@@ -20,6 +20,7 @@ Claude-Session: https://claude.ai/code/session_014pZqi1QDEfAQ8eh5ZMr64M" -- "$@"
   echo "Committed: $m"
 }
 
+if [ "${1:-}" != --chart-only ]; then  # --chart-only: use the newest results, do not run the tests again
 echo "== 1/5 Checks, split and counts"
 $PY scripts/validate.py --stage candidates --stage approved --stage clips --stage labels --labels-complete | tail -3
 $PY scripts/make_splits.py
@@ -46,11 +47,12 @@ for m in panns_cnn14 beats; do
   done
 done
 
+fi
 echo "== 5/5 Chart, commit, push"
 newest() { ls -t results/$1_2*.json | head -1; }
 $PY src/plot_test2.py "$(newest test2_panns_cnn14)" "$(newest test2_beats)"
 $PY scripts/validate.py --stage results | tail -2
-share "Test 1 and Test 2 on batch 2" results src/plot_test2.py
+share "Batch 2 results" results src/plot_test2.py src/test2_repeat.py tests/test_repeat.py docs/batch2.md scripts/proposed/finish_batch2.sh
 git push -u origin $B
 gh pr view $B --json url -q .url || true
 echo; echo "ALL DONE. Tell Claude the run finished."

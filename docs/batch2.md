@@ -27,6 +27,16 @@ Goal: grow from 256 usable non-Western clips (dataset v1.0.1) toward 800, with m
 | `tests/test_external_sources.py` | Tests for all of the above |
 | `docs/outreach/` | Drafts: permission request to an archive, request to musicians (English and Spanish) |
 
+## Test 2 over 20 uploader splits (2026-12-27)
+`src/test2_repeat.py` redraws the train/test split 20 times. The rules were fixed before the first run and are in the file header.
+Tables: `results/figures/test2_repeat.md`. Chart: `results/figures/test2_repeat.png`.
+
+**Quote these numbers, not a single split.** One split can mislead: erhu was above violin on BEATs in the November split and in the
+December split, but in only 2 of 20 splits here (mean gap -0.19). On PANNs it was below violin in all 20.
+
+Limits: 13 instruments with 20 or more clips; pipa, quena, siku, bombo and qanun are left out. The flute class still includes dizi uploads,
+so the dizi and ney gaps are not readable. Splits share clips, so the spread is not a confidence interval.
+
 ## Getting the audio
 Audio is not in this repository. Ask Santiago for the current clips zip and unpack it at the repository root, then run:
 
