@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Test 2 repeated over many uploader splits.
 
-  .venv/bin/python src/test2_repeat.py run [--splits 20]     # both models, same splits
+  .venv/bin/python src/test2_repeat.py run [--splits 20] [--only released]     # both models, same splits
   .venv/bin/python src/test2_repeat.py report <panns.json> <beats.json>
 
 Why: with few uploaders per instrument, one train/test split can change a score a lot. Here the split
@@ -126,7 +126,7 @@ def evaluate(splits, classes, emb, seed, impl="sklearn", workers=4):
     return out, got[0][f"joint|{KS[0]}"]["impl"]
 
 
-def run(n, allow_dirty=False, workers=4):
+def run(n, allow_dirty=False, workers=4, only=None):
     warnings, prov = E.require_gates(), E.dataset_commit()
     if prov["dataset_dirty"] and not allow_dirty:
         raise SystemExit("manifest/label/split files have uncommitted changes; commit them first (or --allow-dirty)")
@@ -134,6 +134,9 @@ def run(n, allow_dirty=False, workers=4):
     usable = E.usable_labels()
     if {r["clip_id"]: r["instrument"] for r in rows} != usable:
         raise SystemExit("data/splits.csv does not match the usable labels; rerun scripts/make_splits.py")
+    if only:
+        keep = E.in_subset(usable, only)
+        rows = [r for r in rows if r["clip_id"] in keep]
     cut = {r["clip_id"]: r["instrument"] for r in C.read_csv(C.p("clips"))}
     seed = C.cfg("pipeline")["seed"]
     classes, splits, rejected = make_splits(rows, cut, n, seed)
@@ -144,13 +147,13 @@ def run(n, allow_dirty=False, workers=4):
     for model in E.MODELS:
         meta, _, X, _ = F.load_features(F.find_features_dir(model), ids)
         res, impl = evaluate(splits, classes, dict(zip(ids, X)), seed, workers=workers)
-        files.append(E.write_result("test2_repeat", model, {
-            "experiment": "test2_repeated_splits", "model": model, "checkpoint_sha256": meta["checkpoint_sha256"],
+        files.append(E.write_result("test2_repeat" + (f"_{only}" if only else ""), model, {
+            "experiment": "test2_repeated_splits" + (f"_{only}" if only else ""), "model": model, "checkpoint_sha256": meta["checkpoint_sha256"],
             "checkpoint_name": meta["checkpoint_name"], "seed": seed, **prov,
             "code_sha256": {f: E.sha256_file(Path(__file__).with_name(f)) for f in ("test2_repeat.py", "test2_probe.py")},
             "dataset_files_sha256": E.file_hashes(), "created_at": E.now(), "n_clips": len(ids), "features_meta": meta,
             "gate_warnings": warnings,
-            "settings": {"splits": n, "ks": list(KS), "draws": T.DRAWS, "C": T.PROBE_C, "probe_impl": impl,
+            "settings": {"only": only, "splits": n, "ks": list(KS), "draws": T.DRAWS, "C": T.PROBE_C, "probe_impl": impl,
                          "sklearn": sklearn.__version__, "min_clips": MIN_CLIPS, "min_train": MIN_TRAIN,
                          "min_test": MIN_TEST, "min_groups_per_side": MIN_GROUPS, "rejected_tries": rejected,
                          "spread": "over splits that share clips; not a confidence interval"},
@@ -158,13 +161,14 @@ def run(n, allow_dirty=False, workers=4):
                         "test_groups_per_split": [sorted({r["source_group"] for r in s if r["split"] == "test"}) for s in splits],
                         "split_counts": [T.split_counts(s) for s in splits],
                         "split_composition_by_cut_instrument": [T.split_composition(s, cut) for s in splits]}}))
-    report(files)
+    report(files, only=only)
 
 
-def report(paths, k="10"):
+def report(paths, k="10", only=None):
     runs = [json.loads(Path(p).read_text(encoding="utf-8")) for p in paths]
     ins, d = C.instruments(), C.root() / "results" / "figures"
     d.mkdir(parents=True, exist_ok=True)
+    stem = "test2_repeat" + (f"_{only}" if only else "")
     md, table = [], []
     for run_ in runs:
         J = run_["metrics"]["results"]["joint"][k]
@@ -187,8 +191,8 @@ def report(paths, k="10"):
         md.append("")
     md += ["Spread is over train/test splits that share clips. It is not a confidence interval.", "",
            "Sources: " + ", ".join(Path(p).name for p in paths)]
-    (d / "test2_repeat.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    with open(d / "test2_repeat.csv", "w", newline="", encoding="utf-8") as f:
+    (d / f"{stem}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    with open(d / f"{stem}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, list(table[0]))
         w.writeheader()
         w.writerows(table)
@@ -220,7 +224,7 @@ def report(paths, k="10"):
              "the instrument beats its cousin. † flute includes many dizi uploads.", fontsize=8, color="#52514e")
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     for ext in ("png", "pdf"):
-        fig.savefig(d / f"test2_repeat.{ext}", dpi=180)
+        fig.savefig(d / f"{stem}.{ext}", dpi=180)
 
 
 if __name__ == "__main__":
@@ -229,8 +233,9 @@ if __name__ == "__main__":
     r = sub.add_parser("run")
     r.add_argument("--splits", type=int, default=20)
     r.add_argument("--workers", type=int, default=4)
+    r.add_argument("--only", choices=E.SUBSETS)
     r.add_argument("--allow-dirty", action="store_true")
     q = sub.add_parser("report")
     q.add_argument("files", nargs="+")
     a = ap.parse_args()
-    run(a.splits, a.allow_dirty, a.workers) if a.cmd == "run" else report(a.files)
+    run(a.splits, a.allow_dirty, a.workers, a.only) if a.cmd == "run" else report(a.files)

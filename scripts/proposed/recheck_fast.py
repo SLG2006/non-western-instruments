@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""HUMAN TOOL. Listen again to batch 2 clips whose first answer is doubtful. Agents must never run it.
+"""HUMAN TOOL. Listen again to batch 2 or batch 3 clips whose first answer is doubtful. Agents must never run it.
 
   python3 scripts/proposed/recheck_fast.py --list    # counts only
   python3 scripts/proposed/recheck_fast.py           # listen; same keys as label_fast.py; q stops, re-run resumes
   python3 scripts/proposed/recheck_fast.py --apply   # put the new answers into labels/labels.csv
 
-A batch 2 clip is re-checked, whatever its label was, if
+  Add --batch3 to every command for batch 3 (same rule, own files labels/recheck3_*.csv).
+
+A clip of the batch is re-checked, whatever its label was, if
   1. it was answered 3 seconds or less after the previous answer, or
-  2. its label conflicts with the labels given to the same recording in November.
-Clips from recordings where every November clip was rejected, and that were rejected again, are skipped.
+  2. its label conflicts with the labels given to the same recording before the batch.
+Clips from recordings where every earlier clip was rejected, and that were rejected again, are skipped.
 The tool stays blind: it does not show the first answer. The rule is fixed here, not chosen per clip.
 --apply first copies labels.csv to labels/labels_before_recheck_<time>.csv. Pass-2 rows never change.
 """
@@ -23,12 +25,14 @@ import common as C
 import label_fast
 from label_desk import GROUPS
 
-START, MAX_S = "2026-12-26", 3
+B3 = "--batch3" in sys.argv
+START, MAX_S = ("2026-12-28" if B3 else "2026-12-26"), 3  # batch 3 was labeled from 01:49 UTC on 28 December
+NAME = "recheck3" if B3 else "recheck"
 T = lambda r: datetime.strptime(r["labeled_at"], "%Y-%m-%dT%H:%M:%SZ")
 
 
 def select():
-    f = C.root() / "labels" / "recheck_list.csv"
+    f = C.root() / "labels" / f"{NAME}_list.csv"
     if f.exists():  # fixed at the first run, so applying answers cannot change the selection
         return C.read_csv(f)
     clips = {r["clip_id"]: r for r in C.read_csv(C.p("clips"))}
@@ -55,7 +59,7 @@ def select():
 
 def main():
     lab = C.root() / "labels"
-    todo, answers = select(), lab / "recheck_answers.csv"
+    todo, answers = select(), lab / f"{NAME}_answers.csv"
     done = {r["clip_id"] for r in C.read_csv(answers)}
     print(f"{len(todo)} clips to re-check: {dict(Counter(r['reason'] for r in todo))}; {len(done)} done")
     if "--list" in sys.argv:
@@ -75,9 +79,9 @@ def main():
         C.write_csv(C.p("labels"), rows, C.schema("labels"))
         print(f"Applied {len(ans)} answers; {changed} changed the first label")
         return
-    C.write_csv(lab / "recheck_list.csv", todo, ["clip_id", "path", "pass", "reason", "instrument"])
-    q = lab / "recheck_queue.csv"
-    C.PATHS["queue"], C.PATHS["labels"] = "labels/recheck_queue.csv", "labels/recheck_answers.csv"
+    C.write_csv(lab / f"{NAME}_list.csv", todo, ["clip_id", "path", "pass", "reason", "instrument"])
+    q = lab / f"{NAME}_queue.csv"
+    C.PATHS["queue"], C.PATHS["labels"] = f"labels/{NAME}_queue.csv", f"labels/{NAME}_answers.csv"
     for g in GROUPS:
         part = [r for r in todo if r["instrument"] in g]
         left = lambda: {r["clip_id"] for r in part} - {r["clip_id"] for r in C.read_csv(answers)}

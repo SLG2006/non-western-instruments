@@ -196,6 +196,21 @@ def usable_labels():
     return {c: lab for c, lab in V.usable_clips().items() if c in clips}
 
 
+SUBSETS = ("released", "no-loops")
+
+
+def in_subset(clip_ids, only):
+    """Sensitivity runs. released: drop evaluation-only audio, so a reader can rebuild the set from the release.
+    no-loops: drop clips of recordings their uploader tagged as loops."""
+    man = manifest()
+    if only == "released":
+        accept = set(C.cfg("licenses")["accept"])
+        return {c for c in clip_ids if man[c]["license_code"] in accept}
+    from clip import loop_ids
+    loops = loop_ids(C.cfg("pipeline"))
+    return {c for c in clip_ids if man[c]["candidate_id"] not in loops}
+
+
 def manifest():
     return {r["clip_id"]: r for r in C.read_csv(C.p("clips"))}
 

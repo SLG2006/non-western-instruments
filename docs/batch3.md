@@ -33,4 +33,17 @@ because readers cannot rebuild the full set from the release.
 |---|---|
 | Round 1 | `caffeinate -i bash scripts/proposed/batch3.sh` |
 | Label | `.venv/bin/python3 scripts/proposed/label_fast.py`, then `.venv/bin/python3 scripts/label_desk.py next`, until no clips are left |
-| Round 2 | `caffeinate -i bash scripts/proposed/batch3.sh round2`, then label again |
+| Re-check | `.venv/bin/python3 scripts/proposed/recheck_fast.py --batch3` (blind; same fixed rule as batch 2) |
+| Finish | `caffeinate -i bash scripts/proposed/finish_batch3.sh` |
+
+## Status after round 1 (2026-12-27, before the re-check)
+346 clips labeled, 207 usable. 574 usable non-Western clips: 466 of the 12 targets, 108 of sitar and tabla. The goal was 500.
+Every core instrument has 35 or more clips from 8 or more uploaders. Round 2 is skipped: the goal is met, and it would add
+76 or more clips from known uploaders, 30 of them from ChMusic, which cannot be released.
+
+## After the re-check (2026-12-27)
+148 clips were heard again, blind. 120 answers did not change and 28 did. In 7 of those 28 the clip was unusable both times.
+Final count: 583 usable non-Western clips, 473 of the 12 targets and 110 of sitar and tabla.
+
+## Sensitivity runs (fixed before any result on batch 3)
+Test 1 and the 20-split Test 2 run three times: all clips, `--only released` (no evaluation-only audio), `--only no-loops`.

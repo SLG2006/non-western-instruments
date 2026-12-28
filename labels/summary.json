@@ -1,81 +1,81 @@
 {
- "labelled_pass1": 1171,
- "total_clips": 1171,
+ "labelled_pass1": 1517,
+ "total_clips": 1517,
  "dropped": {
-  "not_solo": 42,
+  "not_solo": 69,
   "not_confident": 23,
-  "reject": 544,
-  "unsure": 9
+  "reject": 641,
+  "unsure": 17
  },
  "usable": {
   "erhu": {
-   "clips": 32,
-   "source_groups": 13,
+   "clips": 54,
+   "source_groups": 15,
    "meets_minimum": true
   },
   "pipa": {
-   "clips": 18,
-   "source_groups": 4,
-   "meets_minimum": false
+   "clips": 34,
+   "source_groups": 7,
+   "meets_minimum": true
   },
   "dizi": {
-   "clips": 34,
-   "source_groups": 13,
+   "clips": 52,
+   "source_groups": 20,
    "meets_minimum": true
   },
   "guzheng": {
-   "clips": 28,
-   "source_groups": 10,
+   "clips": 52,
+   "source_groups": 13,
    "meets_minimum": true
   },
   "charango": {
-   "clips": 30,
+   "clips": 36,
    "source_groups": 9,
    "meets_minimum": true
   },
   "quena": {
-   "clips": 11,
-   "source_groups": 6,
-   "meets_minimum": false
+   "clips": 28,
+   "source_groups": 11,
+   "meets_minimum": true
   },
   "siku": {
-   "clips": 8,
-   "source_groups": 6,
+   "clips": 15,
+   "source_groups": 8,
    "meets_minimum": false
   },
   "bombo": {
-   "clips": 5,
-   "source_groups": 4,
-   "meets_minimum": false
-  },
-  "oud": {
-   "clips": 23,
-   "source_groups": 10,
-   "meets_minimum": true
-  },
-  "ney": {
-   "clips": 25,
-   "source_groups": 6,
-   "meets_minimum": true
-  },
-  "qanun": {
-   "clips": 14,
+   "clips": 12,
    "source_groups": 5,
    "meets_minimum": false
   },
+  "oud": {
+   "clips": 42,
+   "source_groups": 12,
+   "meets_minimum": true
+  },
+  "ney": {
+   "clips": 43,
+   "source_groups": 9,
+   "meets_minimum": true
+  },
+  "qanun": {
+   "clips": 28,
+   "source_groups": 8,
+   "meets_minimum": true
+  },
   "darbuka": {
-   "clips": 55,
-   "source_groups": 18,
+   "clips": 77,
+   "source_groups": 23,
    "meets_minimum": true
   },
   "sitar": {
-   "clips": 41,
+   "clips": 60,
    "source_groups": 21,
    "meets_minimum": true
   },
   "tabla": {
-   "clips": 46,
-   "source_groups": 16,
+   "clips": 50,
+   "source_groups": 17,
    "meets_minimum": true
   },
   "violin": {
@@ -84,8 +84,8 @@
    "meets_minimum": true
   },
   "flute": {
-   "clips": 52,
-   "source_groups": 13,
+   "clips": 53,
+   "source_groups": 14,
    "meets_minimum": true
   },
   "acoustic_guitar": {

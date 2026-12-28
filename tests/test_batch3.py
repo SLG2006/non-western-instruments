@@ -121,3 +121,17 @@ def test_rejected_clips_do_not_use_up_the_uploader_cap(proj):
     if C.cfg("licenses").get("evaluation_only"):  # the gate agrees once the rules are applied
         import validate
         assert validate.run(["clips"])[0], validate.run(["clips"])[1].errors
+
+
+def test_subsets(project):  # noqa: F811
+    import eval_common as E
+    config(project, "pipeline", loop_tags=["loop"])
+    rows = C.read_csv(C.p("clips"))
+    rows[0]["license_code"] = "evaluation-only"
+    C.write_csv(C.p("clips"), rows, C.schema("clips"))
+    for name in ("erhu", "pipa", "quena"):
+        g = C.p("candidates_dir") / f"{name}.csv"
+        C.write_csv(g, [{**r, "tags": "flute loop" if name == "quena" else ""} for r in C.read_csv(g)], C.schema("candidates"))
+    ids = {r["clip_id"] for r in rows}
+    assert ids - E.in_subset(ids, "released") == {"erhu_fs1_0"}
+    assert ids - E.in_subset(ids, "no-loops") == {"quena_mu3_0"}
