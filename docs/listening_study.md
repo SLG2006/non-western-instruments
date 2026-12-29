@@ -9,7 +9,9 @@ Three listeners check the first labels, one per tradition. They are volunteers a
 | Andean (page in Spanish) | 42 | 37 | 8 | 8 | 95 |
 | Middle Eastern | 91 | 40 | 8 | 8 | 147 |
 | Chinese | 67 | 40 | 8 | 8 | 123 |
-| All three regions (only if a fourth listener joins) | 46 | 36 | 4 | 4 | 90 |
+| All three regions (not in use) | 46 | 36 | 4 | 4 | 90 |
+| Percussion: darbuka, tabla, bombo (added 2026-12-29) | 24 | 12 | 2 | 3 | 41 |
+| Middle Eastern, second expert (added 2026-12-29) | 73 | 18 | 4 | 4 | 99 |
 
 - **Questioned:** usable clips where the first label differs from the instrument the clip was found under (125 clips), or whose
   recording got two different labels. A dispute between two traditions, such as guzheng and qanun, goes to both listeners.
@@ -18,6 +20,10 @@ Three listeners check the first labels, one per tradition. They are volunteers a
 - **Fourth set (added 2026-12-28, before any answer was read):** every clip in it is also in a regional set. It has all 34 disputes
   between two regions, 12 other disputes and 3 unquestioned clips per instrument, so experts can also be compared with each other.
   In the sheet its answers appear under `middle_east`; their session starts with `all-`.
+- **Percussion set:** for a percussion specialist. All questioned darbuka, tabla and bombo clips, 8 unquestioned tabla clips and 2 each
+  of darbuka and bombo. Repeats are at least 15 places apart. Session starts with `perc-`.
+- **Second Middle Eastern set:** part of the first one, for a second expert. All its questioned clips except the hand drums.
+  Session starts with `me2-`. Both sets were added before any answer was read, and both appear under `middle_east` in the sheet.
 - Order is random. Clips have random names. The answer key is not in this repository.
 
 ## Page
@@ -41,7 +47,8 @@ Clips are played at a common volume as 128 kbit/s MP3, without the silence added
 
 ## Report in the paper
 Instructions (full text), recruitment, unpaid volunteers, consent, ethics approval, each listener's musical background and how well
-they know each instrument, agreement, and this gap: most sitar, tabla and Western clips were heard by the first labeler only.
+they know each instrument, agreement, and this gap: most sitar and Western clips, and most tabla clips beyond the
+percussion set, were heard by the first labeler only.
 
 ## Files
 `annotation/build_site.py` draws the sample and builds the site. `annotation/apps_script.gs` saves answers in a private Google Sheet.

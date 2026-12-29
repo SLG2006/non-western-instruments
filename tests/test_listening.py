@@ -23,6 +23,7 @@ def test_every_instrument_has_a_name_and_a_definition():
     assert text["en"]["ui"].keys() == text["es"]["ui"].keys()
     for lang, own in B.SETS.values():
         assert set(text[lang]["names"]) == set(B.C.instruments()) and set(own) <= set(text[lang]["desc"])
+    assert {i for _, own, *_ in B.EXTRA.values() for i in own or []} <= set(text["en"]["desc"])
     x = text["cross"]
     assert sorted(i for _, _, items in x["groups"] for i in items) == sorted(i for _, own in B.SETS.values() for i in own)
     assert len(set(x["keys"])) == 14

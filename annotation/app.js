@@ -176,7 +176,8 @@
   document.addEventListener('keydown', e => {
     if (screen !== 'listen' || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
     const at = (S.keys || '123456').indexOf(e.key.toLowerCase());
-    if (e.key.length === 1 && at >= 0) { const b = app.querySelectorAll('.choice')[at]; e.preventDefault(); b.click(); }
+    const b = e.key.length === 1 && at >= 0 && app.querySelectorAll('.choice')[at];
+    if (b) { e.preventDefault(); b.click(); }
     else if (e.key === ' ' && !/^(BUTTON|INPUT)$/.test(document.activeElement.tagName)) { e.preventDefault(); toggle(); }
   });
 

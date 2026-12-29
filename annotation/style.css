@@ -92,3 +92,5 @@ legend, .label { font-weight: 600; padding: 0; margin-bottom: .5rem; display: bl
   .groups { margin-bottom: .5rem; } .groups .choice { min-height: 2.9rem; line-height: 1.15; }
   .listen:has(.groups) .choice.minor { min-height: 2.9rem; } .listen:has(.groups) .under { margin-top: .25rem; }
 }
+/* three instruments: the third takes a full row */
+.choices .choice:nth-child(3):nth-last-child(3) { grid-column: 1 / -1; }

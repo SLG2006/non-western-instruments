@@ -32,7 +32,8 @@
    "charango": "Ronroco and walaycho also count as charango. Ukulele, cuatro, tiple and mandolin are \"Something else\".",
    "quena": "Only quena. Quenacho, pinkillo and other flutes are \"Something else\".",
    "siku": "The Andean panpipe, also called zampoña or antara. If several players are playing sikus together, turn on the switch before you answer.",
-   "bombo": "The wood and hide drum of Andean and Argentine music. Bass drums from a drum kit and electronic drums are \"Something else\"."
+   "bombo": "The wood and hide drum of Andean and Argentine music. Bass drums from a drum kit and electronic drums are \"Something else\".",
+   "tabla": "The pair of drums from North Indian music. Pakhawaj, dholak and mridangam are \"Something else\"."
   },
   "ui": {
    "title": "Which instrument do you hear?",
@@ -296,6 +297,12 @@
     "I know their sound well",
     "I play or teach at least one of them"
    ]
+  }
+ },
+ "percussion": {
+  "ui": {
+   "yours": "The three instruments",
+   "trust": "Go by what you hear. Some recordings have none of the three instruments, and some may come back. If you can't tell, say so. That is a useful answer too."
   }
  }
 }
