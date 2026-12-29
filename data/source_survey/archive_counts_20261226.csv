@@ -1,0 +1,80 @@
+instrument,license_class,items
+erhu,by,7
+erhu,by-nc,1
+erhu,cc0,3
+erhu,nd (reject),88
+erhu,none,77
+erhu,pd,25
+erhu,sa (reject),12
+pipa,nd (reject),1
+pipa,none,7
+dizi,by,2
+dizi,cc0,2
+dizi,none,6
+dizi,pd,1
+guzheng,by,4
+guzheng,cc0,2
+guzheng,nd (reject),38
+guzheng,none,53
+guzheng,pd,3
+guzheng,sa (reject),23
+charango,by,2
+charango,by-nc,6
+charango,cc0,3
+charango,nd (reject),35
+charango,none,94
+charango,pd,12
+charango,sa (reject),28
+quena,by,1
+quena,by-nc,4
+quena,cc0,2
+quena,nd (reject),19
+quena,none,293
+quena,pd,23
+quena,sa (reject),15
+siku,by,1
+siku,by-nc,1
+siku,nd (reject),7
+siku,none,267
+siku,pd,3
+siku,sa (reject),3
+bombo,by-nc,1
+bombo,nd (reject),3
+bombo,none,6
+bombo,sa (reject),3
+oud,by,2
+oud,cc0,2
+oud,nd (reject),5
+oud,none,113
+oud,pd,2
+oud,sa (reject),3
+ney,nd (reject),3
+ney,none,16
+qanun,cc0,2
+qanun,nd (reject),16
+qanun,none,48
+qanun,pd,1
+qanun,sa (reject),1
+darbuka,by,3
+darbuka,by-nc,4
+darbuka,cc0,5
+darbuka,nd (reject),96
+darbuka,none,147
+darbuka,other,1
+darbuka,pd,10
+darbuka,sa (reject),24
+sitar,by,70
+sitar,by-nc,93
+sitar,cc0,3
+sitar,nd (reject),394
+sitar,none,754
+sitar,other,1
+sitar,pd,20
+sitar,sa (reject),78
+tabla,by,63
+tabla,by-nc,425
+tabla,cc0,14
+tabla,nd (reject),305
+tabla,none,900
+tabla,pd,58
+tabla,sa (reject),71

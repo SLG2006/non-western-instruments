@@ -19,6 +19,15 @@ MODELS = ("panns_cnn14", "beats")
 MODEL_SAMPLE_RATE = {"panns_cnn14": 32000, "beats": 16000}
 TRADITION_ORDER = ["chinese", "andean", "middle_east", "control", "western"]
 Z95 = 1.959963984540054
+SOURCE_BY_PREFIX = {"fs": "freesound", "wc": "commons", "zn": "zenodo", "mu": "musician", "ds": "dataset"}
+
+
+def source_of(candidate_id):
+    """Where a recording comes from, read from its id prefix. An unknown prefix stops the run."""
+    prefix = candidate_id.split(":", 1)[0]
+    if prefix not in SOURCE_BY_PREFIX:
+        raise SystemExit(f"unknown source prefix in {candidate_id!r}")
+    return SOURCE_BY_PREFIX[prefix]
 
 
 # ---------------------------------------------------------------- audio
@@ -185,6 +194,21 @@ def usable_labels():
     pass-1 label, not 'reject'/'unsure', solo=y, confident=y. label_desk.py's summary applies the same rule."""
     clips = {r["clip_id"] for r in C.read_csv(C.p("clips"))}
     return {c: lab for c, lab in V.usable_clips().items() if c in clips}
+
+
+SUBSETS = ("released", "no-loops")
+
+
+def in_subset(clip_ids, only):
+    """Sensitivity runs. released: drop evaluation-only audio, so a reader can rebuild the set from the release.
+    no-loops: drop clips of recordings their uploader tagged as loops."""
+    man = manifest()
+    if only == "released":
+        accept = set(C.cfg("licenses")["accept"])
+        return {c for c in clip_ids if man[c]["license_code"] in accept}
+    from clip import loop_ids
+    loops = loop_ids(C.cfg("pipeline"))
+    return {c for c in clip_ids if man[c]["candidate_id"] not in loops}
 
 
 def manifest():

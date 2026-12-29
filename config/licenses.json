@@ -1,5 +1,5 @@
 {
-  "_note": "HUMAN-ONLY FILE. Agents may not edit it. ShareAlike licenses (by-sa, by-nc-sa) rejected by the author on 2026-11-15: they conflict with a CC BY-NC release.",
+  "_note": "HUMAN-ONLY FILE. Agents may not edit it. ShareAlike licenses (by-sa, by-nc-sa) rejected by the author on 2026-11-15: they conflict with a CC BY-NC release. On 2026-12-27 the author allowed by-nc-nd and ChMusic (no stated terms for the audio) for evaluation only: this audio is never released.",
   "accept": [
     "cc0",
     "pd",
@@ -12,9 +12,12 @@
   ],
   "reject": [
     "by-nd",
-    "by-nc-nd",
     "sampling+",
     "by-sa",
     "by-nc-sa"
+  ],
+  "evaluation_only": [
+    "by-nc-nd",
+    "evaluation-only"
   ]
 }

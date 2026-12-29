@@ -30,10 +30,13 @@ def ua():
     return f"nonwestern-instruments-research/0.1 (OU NLP Lab; {contact})"
 
 
+REFRESH = ""  # --refresh TAG: search again instead of reading older cached answers; the same TAG resumes
+
+
 def get_json(url, headers=None, min_interval=1.1):
     cache = C.root() / "data" / "cache"
     cache.mkdir(parents=True, exist_ok=True)
-    f = cache / (hashlib.sha256(url.encode()).hexdigest()[:24] + ".json")
+    f = cache / (hashlib.sha256((url + REFRESH).encode()).hexdigest()[:24] + ".json")
     if f.exists():
         return json.loads(f.read_text(encoding="utf-8"))
     req = Request(url, headers={"User-Agent": ua(), **(headers or {})})
@@ -160,6 +163,7 @@ def commons_authors(candidate_ids):
 def merge_write(instrument, new_rows):
     path = C.p("candidates_dir") / f"{instrument}.csv"
     merged = {r["candidate_id"]: r for r in C.read_csv(path)}
+    cut = {r["candidate_id"] for r in C.read_csv(C.p("clips"))}
     added = 0
     for r in new_rows:
         if not r["download_url"]:
@@ -168,7 +172,11 @@ def merge_write(instrument, new_rows):
         old = merged.setdefault(r["candidate_id"], r)
         # Refresh fields that changed after the first runs: gen_ai_preference was added, and Freesound
         # downloads switched from preview-hq-mp3 to preview-hq-ogg so all classes share one codec.
-        if r.get("gen_ai_preference"):
+        new, was = r.get("gen_ai_preference"), old.get("gen_ai_preference")
+        if new == "no-gen-ai" and new != was and r["candidate_id"] in cut:
+            print(f"  NOTE {r['candidate_id']}: uploader now says no-gen-ai, but clips of it are already labeled. "
+                  "Kept as before; decide whether to drop it.")
+        elif new:
             old["gen_ai_preference"] = r["gen_ai_preference"]
         if r["source"] == "freesound":
             old["download_url"] = r["download_url"]
@@ -182,7 +190,10 @@ def main(argv=None):
     ap.add_argument("--source", choices=["freesound", "commons", "both"], default="both")
     ap.add_argument("--commons-authors", nargs="+", metavar="WC_ID",
                     help="look up author/credit/license URL for these Commons candidate ids (wc:<pageid>)")
+    ap.add_argument("--refresh", default="", metavar="TAG", help="ignore answers cached under other tags")
     a = ap.parse_args(argv)
+    global REFRESH
+    REFRESH = f"#{a.refresh}" if a.refresh else ""
     C.load_env()
     if a.commons_authors:
         return commons_authors(a.commons_authors)

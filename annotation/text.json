@@ -1,0 +1,308 @@
+{
+ "en": {
+  "names": {
+   "erhu": "Erhu 二胡",
+   "pipa": "Pipa 琵琶",
+   "dizi": "Dizi 笛子",
+   "guzheng": "Guzheng 古筝",
+   "charango": "Charango",
+   "quena": "Quena",
+   "siku": "Siku (zampoña)",
+   "bombo": "Bombo legüero",
+   "oud": "Oud",
+   "ney": "Ney (nay)",
+   "qanun": "Qanun (kanun)",
+   "darbuka": "Darbuka (doumbek)",
+   "sitar": "Sitar",
+   "tabla": "Tabla",
+   "violin": "Violin",
+   "flute": "Western flute",
+   "acoustic_guitar": "Acoustic guitar",
+   "snare_drum": "Snare drum"
+  },
+  "desc": {
+   "erhu": "Only erhu. Other bowed fiddles such as gaohu, jinghu, zhonghu and banhu are \"Something else\".",
+   "pipa": "Only pipa. Liuqin, ruan, yueqin, sanxian and Japanese biwa are \"Something else\".",
+   "dizi": "The side-blown bamboo flute. Xiao, bawu, hulusi and Western flute are \"Something else\".",
+   "guzheng": "Only guzheng. Guqin, koto, gayageum and dan tranh are \"Something else\".",
+   "oud": "The short-necked lute without frets. Saz, baglama, cumbus and European lute are \"Something else\".",
+   "ney": "Arab, Turkish and Persian ney all count. Kaval and other flutes are \"Something else\".",
+   "qanun": "The plucked zither. Santur and other hammered zithers are \"Something else\".",
+   "darbuka": "The goblet drum, also called doumbek, derbake or Egyptian tabla. Tombak, riq, daf, bendir and djembe are \"Something else\".",
+   "charango": "Ronroco and walaycho also count as charango. Ukulele, cuatro, tiple and mandolin are \"Something else\".",
+   "quena": "Only quena. Quenacho, pinkillo and other flutes are \"Something else\".",
+   "siku": "The Andean panpipe, also called zampoña or antara. If several players are playing sikus together, turn on the switch before you answer.",
+   "bombo": "The wood and hide drum of Andean and Argentine music. Bass drums from a drum kit and electronic drums are \"Something else\".",
+   "tabla": "The pair of drums from North Indian music. Pakhawaj, dholak and mridangam are \"Something else\"."
+  },
+  "ui": {
+   "title": "Which instrument do you hear?",
+   "intro": "Thank you for helping with this study. You will hear {n} short recordings, up to 10 seconds each, and choose the instrument you hear. It takes about {m} minutes.",
+   "before": "Before you start",
+   "consent": [
+    "Taking part is voluntary and unpaid. You can stop at any time and you don't have to give a reason.",
+    "We save your answers, how long each one takes, and a short form about your musical background.",
+    "The answers are used in research at the University of Oklahoma and may be published with the dataset. Your name appears only if you ask to be credited.",
+    "To have your answers removed, write to the person who sent you this link."
+   ],
+   "resumeNote": "You don't need an account. You can close this page and continue later in the same browser on the same device.",
+   "sound": "Use headphones if you can.",
+   "testSound": "Play a test sound",
+   "agree": "I agree, continue",
+   "how": "How it works",
+   "steps": [
+    "The recording plays by itself.",
+    "Choose the instrument you hear. The next recording starts right away.",
+    "If another instrument or a voice is also playing, turn on the switch before you answer."
+   ],
+   "trust": "Go by what you hear. Some recordings have none of your four instruments, and some may come back. If you can't tell, say so. That is a useful answer too.",
+   "yours": "Your four instruments",
+   "start": "Start listening",
+   "close": "Back to the recording",
+   "of": "{i} of {n}",
+   "also": "I also hear another instrument or a voice",
+   "else": "Something else",
+   "cant": "Can't tell",
+   "wait": "Listen for a moment. You can answer after 3 seconds.",
+   "ready": "What do you hear?",
+   "tapPlay": "Press play to hear the recording.",
+   "loadError": "This recording did not load. Check your connection, then try again.",
+   "retry": "Try again",
+   "play": "Play",
+   "pause": "Pause",
+   "replay": "Play again",
+   "back": "Previous recording",
+   "help": "About the instruments",
+   "elseQ": "What do you think it is?",
+   "elseHint": "Optional. Choose one, write it, or just continue.",
+   "none": "No instrument",
+   "write": "Another name",
+   "next": "Continue",
+   "cancel": "Go back",
+   "saved": "Saved",
+   "saving": "Saving",
+   "offline": "No connection. Your answers are safe on this device and will be sent later.",
+   "formTitle": "Last step: about you",
+   "formIntro": "This helps us describe the listeners in the paper. Only the questions marked \"required\" need an answer.",
+   "req": "required",
+   "fam": "How well do you know each instrument?",
+   "famOpts": [
+    "I don't know it",
+    "I have heard it a few times",
+    "I know its sound well",
+    "I play or teach it"
+   ],
+   "train": "How did you learn music?",
+   "trainOpts": [
+    "Degree or conservatory",
+    "Private lessons",
+    "Family or community",
+    "Self-taught",
+    "I have not studied music"
+   ],
+   "playsQ": "Which instruments do you play?",
+   "yearsQ": "For how many years have you played or studied music?",
+   "whereQ": "In which country or region did you learn music?",
+   "deviceQ": "What did you listen with?",
+   "deviceOpts": [
+    "Headphones or earphones",
+    "Speakers",
+    "Phone or laptop speaker"
+   ],
+   "creditQ": "How should the paper credit you?",
+   "creditOpts": [
+    "By name",
+    "Without my name"
+   ],
+   "nameQ": "Your name, as it should appear",
+   "commentQ": "Is there anything we should know?",
+   "send": "Finish",
+   "missing": "Please answer the questions marked \"required\".",
+   "missingName": "Please write the name you want us to use.",
+   "doneTitle": "All done. Thank you!",
+   "done": "Your answers have been saved. You can close this page.",
+   "pending": "Your last answers are still being sent. Please keep this page open.",
+   "pendingLong": "Your answers could not be sent. Download them and send the file to the person who gave you this link.",
+   "download": "Download my answers",
+   "credits": "Audio credits",
+   "test": "Test mode. These answers will not count.",
+   "badLink": "This link is not complete",
+   "badLinkText": "Please open the full link you received. If it still does not work, write to the person who sent it."
+  }
+ },
+ "es": {
+  "names": {
+   "erhu": "Erhu",
+   "pipa": "Pipa",
+   "dizi": "Dizi",
+   "guzheng": "Guzheng",
+   "charango": "Charango",
+   "quena": "Quena",
+   "siku": "Siku (zampoña)",
+   "bombo": "Bombo legüero",
+   "oud": "Oud (laúd árabe)",
+   "ney": "Ney",
+   "qanun": "Qanun",
+   "darbuka": "Darbuka",
+   "sitar": "Sitar",
+   "tabla": "Tabla",
+   "violin": "Violín",
+   "flute": "Flauta traversa",
+   "acoustic_guitar": "Guitarra acústica",
+   "snare_drum": "Redoblante"
+  },
+  "desc": {
+   "charango": "El ronroco y el walaycho también cuentan como charango. El ukelele, el cuatro, el tiple y la mandolina son «Otra cosa».",
+   "quena": "Solo quena. El quenacho, el pinkillo y otras flautas son «Otra cosa».",
+   "siku": "También llamado zampoña o antara. Si suena un conjunto de varios sikus, activa el interruptor antes de responder.",
+   "bombo": "El bombo de madera y cuero de la música andina y argentina. El bombo de batería y los tambores electrónicos son «Otra cosa»."
+  },
+  "ui": {
+   "title": "¿Qué instrumento escuchas?",
+   "intro": "Gracias por ayudar en este estudio. Vas a escuchar {n} grabaciones cortas, de hasta 10 segundos cada una, y a elegir el instrumento que suena. Toma unos {m} minutos.",
+   "before": "Antes de empezar",
+   "consent": [
+    "La participación es voluntaria y no es remunerada. Puedes parar en cualquier momento, sin dar explicaciones.",
+    "Guardamos tus respuestas, cuánto tardas en cada una y un formulario corto sobre tu experiencia musical.",
+    "Las respuestas se usan en una investigación de la Universidad de Oklahoma y pueden publicarse con el conjunto de datos. Tu nombre aparece solo si pides que te demos crédito.",
+    "Si quieres que borremos tus respuestas, escríbele a la persona que te envió este enlace."
+   ],
+   "resumeNote": "No necesitas una cuenta. Puedes cerrar esta página y continuar después en el mismo navegador y el mismo dispositivo.",
+   "sound": "Si puedes, usa audífonos.",
+   "testSound": "Escuchar un sonido de prueba",
+   "agree": "Acepto, continuar",
+   "how": "Cómo funciona",
+   "steps": [
+    "La grabación suena sola.",
+    "Elige el instrumento que escuchas. La siguiente grabación empieza enseguida.",
+    "Si también suena otro instrumento o una voz, activa el interruptor antes de responder."
+   ],
+   "trust": "Guíate por lo que escuchas. En algunas grabaciones no suena ninguno de tus cuatro instrumentos, y algunas pueden repetirse. Si no puedes distinguirlo, dilo. Esa respuesta también nos sirve.",
+   "yours": "Tus cuatro instrumentos",
+   "start": "Empezar a escuchar",
+   "close": "Volver a la grabación",
+   "of": "{i} de {n}",
+   "also": "También escucho otro instrumento o una voz",
+   "else": "Otra cosa",
+   "cant": "No sé",
+   "wait": "Escucha un momento. Puedes responder después de 3 segundos.",
+   "ready": "¿Qué escuchas?",
+   "tapPlay": "Presiona el botón para escuchar la grabación.",
+   "loadError": "Esta grabación no cargó. Revisa tu conexión e inténtalo de nuevo.",
+   "retry": "Intentar de nuevo",
+   "play": "Reproducir",
+   "pause": "Pausar",
+   "replay": "Escuchar otra vez",
+   "back": "Grabación anterior",
+   "help": "Ver los instrumentos",
+   "elseQ": "¿Qué crees que es?",
+   "elseHint": "Opcional. Elige uno, escríbelo o simplemente continúa.",
+   "none": "Ningún instrumento",
+   "write": "Otro nombre",
+   "next": "Continuar",
+   "cancel": "Volver",
+   "saved": "Guardado",
+   "saving": "Guardando",
+   "offline": "Sin conexión. Tus respuestas están guardadas en este dispositivo y se enviarán después.",
+   "formTitle": "Último paso: sobre ti",
+   "formIntro": "Esto nos ayuda a describir a los oyentes en el artículo. Solo las preguntas marcadas como «obligatoria» necesitan respuesta.",
+   "req": "obligatoria",
+   "fam": "¿Qué tan bien conoces cada instrumento?",
+   "famOpts": [
+    "No lo conozco",
+    "Lo he escuchado algunas veces",
+    "Conozco bien su sonido",
+    "Lo toco o lo enseño"
+   ],
+   "train": "¿Cómo aprendiste música?",
+   "trainOpts": [
+    "Carrera o conservatorio",
+    "Clases particulares",
+    "En familia o en comunidad",
+    "Por mi cuenta",
+    "No he estudiado música"
+   ],
+   "playsQ": "¿Qué instrumentos tocas?",
+   "yearsQ": "¿Cuántos años llevas tocando o estudiando música?",
+   "whereQ": "¿En qué país o región aprendiste música?",
+   "deviceQ": "¿Con qué escuchaste?",
+   "deviceOpts": [
+    "Audífonos",
+    "Parlantes",
+    "Altavoz del celular o del computador"
+   ],
+   "creditQ": "¿Cómo quieres aparecer en el artículo?",
+   "creditOpts": [
+    "Con mi nombre",
+    "Sin mi nombre"
+   ],
+   "nameQ": "Tu nombre, como debe aparecer",
+   "commentQ": "¿Hay algo que debamos saber?",
+   "send": "Terminar",
+   "missing": "Responde las preguntas marcadas como «obligatoria».",
+   "missingName": "Escribe el nombre que quieres que usemos.",
+   "doneTitle": "¡Listo! Muchas gracias.",
+   "done": "Tus respuestas están guardadas. Ya puedes cerrar esta página.",
+   "pending": "Tus últimas respuestas todavía se están enviando. Deja esta página abierta.",
+   "pendingLong": "No pudimos enviar tus respuestas. Descárgalas y envíale el archivo a la persona que te dio este enlace.",
+   "download": "Descargar mis respuestas",
+   "credits": "Créditos del audio",
+   "test": "Modo de prueba. Estas respuestas no cuentan.",
+   "badLink": "Este enlace no está completo",
+   "badLinkText": "Abre el enlace completo que recibiste. Si no funciona, escríbele a la persona que te lo envió."
+  }
+ },
+ "cross": {
+  "groups": [
+   [
+    "chinese",
+    "Chinese",
+    [
+     "erhu",
+     "pipa",
+     "dizi",
+     "guzheng"
+    ]
+   ],
+   [
+    "andean",
+    "Andean",
+    [
+     "charango",
+     "quena",
+     "siku",
+     "bombo"
+    ]
+   ],
+   [
+    "middle_east",
+    "Middle Eastern",
+    [
+     "oud",
+     "ney",
+     "qanun",
+     "darbuka"
+    ]
+   ]
+  ],
+  "keys": "epdgcqsbonkrxt",
+  "minutes": 25,
+  "ui": {
+   "yours": "The 12 instruments",
+   "trust": "Go by what you hear. Some recordings have none of the 12 instruments, and some may come back. If you can't tell, say so. That is a useful answer too.",
+   "fam": "How well do you know the instruments of each region?",
+   "famOpts": [
+    "I don't know them",
+    "I have heard them a few times",
+    "I know their sound well",
+    "I play or teach at least one of them"
+   ]
+  }
+ },
+ "percussion": {
+  "ui": {
+   "yours": "The three instruments",
+   "trust": "Go by what you hear. Some recordings have none of the three instruments, and some may come back. If you can't tell, say so. That is a useful answer too."
+  }
+ }
+}

@@ -19,7 +19,7 @@ from eval_common import C  # noqa: E402
 
 MODEL_NAME = {"panns_cnn14": "PANNs CNN14", "beats": "BEATs"}
 FAMILY_ORDER = [("bowed", "Bowed"), ("plucked", "Plucked lute"), ("zither", "Zither"), ("wind", "Wind"), ("drum", "Drum")]
-SERIES = ["#2a78d6", "#eb6834"]   # categorical slots 1-2 (reference palette, light), for targets/controls
+SERIES = ["#2a78d6", "#eb6834", "#9c2f7f", "#1b8a5a", "#b8860b", "#5b4bb7"]   # targets/controls, one per line in a panel
 COUSIN = "#52514e"                # text-secondary ink, dashed: Western cousin
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 
@@ -96,10 +96,12 @@ def main(paths):
     from matplotlib.lines import Line2D
     key = [Line2D([], [], color=INK, lw=2, label="target or control instrument (solid, colored)"),
            Line2D([], [], color=COUSIN, lw=2, ls="--", label="Western cousin (dashed, gray)"),
-           Line2D([], [], color=MUTED, lw=1.2, ls=":", label=f"chance ({chance:.2f}, 11 classes)")]
+           Line2D([], [], color=MUTED, lw=1.2, ls=":", label=f"chance ({chance:.2f}, {len(main_set)} classes)")]
     fig.legend(handles=key, loc="upper center", ncol=3, frameon=False, fontsize=9, bbox_to_anchor=(0.5, 1.0))
-    fig.text(0.01, 0.005, "Joint probe over 11 classes; mean of 10 draws, band = ±1 sd. "
-             "† flute and dizi mix recordings uploaded as flute and as dizi; 20 of 24 flute test clips were uploaded as dizi (docs/results_notes.md).",
+    comp = runs[0]["metrics"]["split_composition_by_cut_instrument"]["flute"]["test"]
+    as_dizi, n_flute = comp.get("dizi", 0), sum(comp.values())
+    fig.text(0.01, 0.005, f"Joint probe over {len(main_set)} classes; mean of 10 draws, band = ±1 sd. "
+             f"† flute and dizi mix recordings uploaded as flute and as dizi; {as_dizi} of {n_flute} flute test clips were uploaded as dizi.",
              fontsize=7.5, color=MUTED)
     fig.tight_layout(rect=(0, 0.03, 1, 0.94))
     for ext in ("png", "pdf"):

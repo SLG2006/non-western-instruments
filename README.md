@@ -26,6 +26,8 @@ Start Claude Code in this folder (`claude`) and ask for agents by name.
 | 9 | scribe | Drafts `report/report.md` from `results/` |
 | any | gatekeeper | "Use the gatekeeper agent" after each stage and before each merge |
 
+**Current work:** batch 3 is described in `docs/batch3.md`, batch 2 in `docs/batch2.md`. Collaborators should start there.
+
 ## Files and who writes them
 | File | Written by |
 |---|---|

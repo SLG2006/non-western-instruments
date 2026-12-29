@@ -161,7 +161,7 @@ def render(table, title):
     return "\n".join(lines)
 
 
-def run(model, class_labels, ontology, features=None, dry_run=False, allow_dirty=False, exclude_padded=False):
+def run(model, class_labels, ontology, features=None, dry_run=False, allow_dirty=False, exclude_padded=False, only=None):
     warnings = E.require_gates()
     prov = E.dataset_commit()
     if prov["dataset_dirty"] and not allow_dirty:
@@ -175,6 +175,9 @@ def run(model, class_labels, ontology, features=None, dry_run=False, allow_dirty
                          "\n  ".join(f"{b['instrument']} {b['kind']}: {b['label']!r}" for b in bad))
     labels = E.usable_labels()
     man = E.manifest()
+    n_all = len(labels)
+    if only:
+        labels = {c: labels[c] for c in E.in_subset(labels, only)}
     clip_ids = sorted(labels)
     fdir = F.find_features_dir(model, features)
     meta, probs, _, cs = F.load_features(fdir, clip_ids)
@@ -195,7 +198,7 @@ def run(model, class_labels, ontology, features=None, dry_run=False, allow_dirty
     t_ins, pc_ins = score(clip_ids, labels, groups, probs, classes, onto, imask, TOP_K, seed, content)
     t_all, pc_all = score(clip_ids, labels, groups, probs, classes, onto, full, TOP_K, seed, content)
     payload = {
-        "experiment": "test1_zero_shot_unpadded" if exclude_padded else "test1_zero_shot", "model": model, "checkpoint_sha256": meta["checkpoint_sha256"],
+        "experiment": ("test1_zero_shot_unpadded" if exclude_padded else "test1_zero_shot") + (f"_{only}" if only else ""), "model": model, "checkpoint_sha256": meta["checkpoint_sha256"],
         "checkpoint_name": meta["checkpoint_name"], "seed": seed, **prov, "dataset_files_sha256": E.file_hashes(),
         "created_at": E.now(), "n_clips": len(clip_ids), "features_meta": meta,
         "class_labels_sha256": E.sha256_file(class_labels), "ontology_sha256": E.sha256_file(ontology),
@@ -206,6 +209,7 @@ def run(model, class_labels, ontology, features=None, dry_run=False, allow_dirty
                      "instrument_root": PROPOSED_INSTRUMENT_ROOT,
                      "excluded_instrument_nodes": list(PROPOSED_EXCLUDED_INSTRUMENT_NODES),
                      "broad_labels": PROPOSED_BROAD_LABELS,
+                     "only": only, "n_dropped_by_only": n_all - len(labels) - n_padded_dropped,
                      "exclude_padded": exclude_padded, "padded_below_s": PADDED_BELOW,
                      "n_padded_dropped": n_padded_dropped},
         "gate_warnings": warnings, "config_label_check": cfg_check,
@@ -217,7 +221,7 @@ def run(model, class_labels, ontology, features=None, dry_run=False, allow_dirty
     print(render(t_ins, f"{model}: top-{TOP_K} over instrument nodes (primary)"))
     print()
     print(render(t_all, f"{model}: top-{TOP_K} over all 527 classes (secondary)"))
-    return E.write_result("test1_unpadded" if exclude_padded else "test1", model, payload, dry_run)
+    return E.write_result(("test1_unpadded" if exclude_padded else "test1") + (f"_{only}" if only else ""), model, payload, dry_run)
 
 
 def main(argv=None):
@@ -229,6 +233,7 @@ def main(argv=None):
     ap.add_argument("--features", help="features directory (default: the only one under data/features/<model>/)")
     ap.add_argument("--exclude-padded", action="store_true",
                     help="sensitivity run: drop clips zero-padded to 10 s (content_s below 9.995 s)")
+    ap.add_argument("--only", choices=E.SUBSETS, help="sensitivity run on part of the clips")
     ap.add_argument("--allow-dirty", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
@@ -240,7 +245,7 @@ def main(argv=None):
         return 0 if all(r["ok"] for r in rows) else 1
     if not a.model:
         ap.error("--model is required for run")
-    run(a.model, a.class_labels, a.ontology, a.features, a.dry_run, a.allow_dirty, a.exclude_padded)
+    run(a.model, a.class_labels, a.ontology, a.features, a.dry_run, a.allow_dirty, a.exclude_padded, a.only)
     return 0
 
 
