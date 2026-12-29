@@ -77,3 +77,18 @@ legend, .label { font-weight: 600; padding: 0; margin-bottom: .5rem; display: bl
 @media (max-width: 26rem) { .page { padding: 1.25rem 1rem 2rem; } h1 { font-size: 1.7rem; } .wave { height: 6.5rem; } }
 @media (max-height: 44rem) { .listen { padding-top: .6rem; } .wave { height: 5.5rem; } .choice { min-height: 4rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* all regions on one page */
+.defs + h3 { margin-top: 1.75rem; } h3 { font-size: 1.05rem; margin: 1.25rem 0 .5rem; }
+.groups { display: grid; grid-auto-flow: column; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto repeat(4, 1fr); gap: .5rem .6rem; margin-bottom: .9rem; }
+.groups h2 { font-size: .95rem; margin: 0; color: var(--soft); align-self: end; }
+.groups .choice { min-height: 3.6rem; font-size: 1.02rem; padding: .4rem 1.7rem; }
+@media (hover: none) { .groups .choice { padding: .35rem .3rem; } }
+@media (max-width: 26rem) { .groups { gap: .4rem; } .groups .choice { min-height: 3.3rem; font-size: .92rem; } .groups h2 { font-size: .85rem; } }
+@media (max-width: 30rem) {
+  .listen:has(.groups) .bar { margin-bottom: .5rem; } .listen:has(.groups) .wave { height: 3.25rem; }
+  .listen:has(.groups) .controls { min-height: 2.75rem; } .listen:has(.groups) .ask { margin: 0; }
+  .listen:has(.groups) .switch { margin-bottom: 0; padding: .3rem 0; line-height: 1.3; }
+  .groups { margin-bottom: .5rem; } .groups .choice { min-height: 2.9rem; line-height: 1.15; }
+  .listen:has(.groups) .choice.minor { min-height: 2.9rem; } .listen:has(.groups) .under { margin-top: .25rem; }
+}

@@ -4,6 +4,8 @@
   python3 annotation/build_site.py            # once; refuses to run again, because the names must not change
   python3 annotation/build_site.py --refresh  # after editing the page or its wording: updates only the page
 
+  python3 annotation/build_site.py --cross    # once: adds a fourth set with clips from all three regions
+
 Reads labels, never writes them. Everything it makes goes to data/external/listening_round1/, which git ignores:
   site/            the website (index.html, clip audio, one set per listener, credits)
   key.csv          clip code -> clip id, first label, search term, role. NEVER publish or show to a listener.
@@ -121,7 +123,7 @@ def static(site):
     for f in ("index.html", "app.js", "style.css"):
         shutil.copyfile(HERE / f, site / f)
     (site / "text.js").write_text("window.TEXT = " + json.dumps(
-        {k: v["ui"] for k, v in text.items()}, ensure_ascii=False) + ";\n", encoding="utf-8")
+        {k: v["ui"] for k, v in text.items() if k in ("en", "es")}, ensure_ascii=False) + ";\n", encoding="utf-8")
     for f in (site / "sets").glob("*.json"):  # wording of the names and definitions
         d = json.loads(f.read_text(encoding="utf-8"))
         w = text[d["lang"]]
@@ -129,10 +131,83 @@ def static(site):
             i["name"], i["desc"] = w["names"][i["id"]], w["desc"][i["id"]]
         for i in d["others"]:
             i["name"] = w["names"][i["id"]]
+        if "groups" in d:
+            d.update(cross_page(text))
         f.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
 
 
+def cross_page(text):
+    x = text["cross"]
+    return {"groups": [{"id": g, "name": n, "items": i} for g, n, i in x["groups"]],
+            "keys": x["keys"], "minutes": x["minutes"], "ui": x["ui"]}
+
+
+def cross_sample(key, rng):
+    """90 places, all from clips the three listeners already hear, so every answer adds a further opinion:
+    every dispute between two regions, 12 other disputes, 3 unquestioned clips per instrument, 4 rejected, 4 repeats."""
+    region = {i: s for s, (_, own) in SETS.items() for i in own}
+    rows = {}
+    for r in key:
+        if r["role"] != "repeat":
+            rows.setdefault(r["clip_id"], r)
+    of = lambda role: sorted(c for c, r in rows.items() if r["role"] == role)
+    pair = lambda c: (rows[c]["first_label"], rows[c]["found_under"])
+    between = [c for c in of("questioned") if {*pair(c)} <= set(region) and region[pair(c)[0]] != region[pair(c)[1]]]
+    by = defaultdict(list)
+    for c in of("questioned"):
+        if c not in between and pair(c)[0] != pair(c)[1]:
+            by[frozenset(pair(c))].append(c)
+    kinds = sorted(by, key=sorted)
+    rng.shuffle(kinds)
+    for k in kinds:
+        rng.shuffle(by[k])
+    more = [by[k][i] for i in range(12) for k in kinds if i < len(by[k])][:12]
+    out = [(c, "questioned") for c in between + more]
+    for ins in region:
+        out += [(c, "unquestioned") for c in rng.sample([c for c in of("unquestioned") if rows[c]["first_label"] == ins], 3)]
+    return out + [(c, "rejected") for c in rng.sample(of("rejected"), 4)], rows
+
+
+def cross():
+    """The fourth set reuses finished audio under new names. Its answers reach the sheet through an existing link code,
+    so the sheet script needs no change. Its sessions start with "all-" and its clip codes are its own."""
+    global N_REP
+    out = C.root() / "data" / "external" / "listening_round1"
+    if (out / "key_cross.csv").exists():
+        sys.exit("The fourth set exists already.")
+    site, key, links = out / "site", C.read_csv(out / "key.csv"), C.read_csv(out / "links.csv")
+    text = json.loads((HERE / "text.json").read_text(encoding="utf-8"))
+    rng, rnd = random.Random(f"{SEED}-cross"), secrets.SystemRandom()
+    items, rows = cross_sample(key, rng)
+    N_REP = 4
+    seq = ordered(items, {c: {"candidate_id": r["candidate_id"]} for c, r in rows.items()}, rng)
+    made = {c["c"]: c for f in (site / "sets").glob("*.json") for c in json.loads(f.read_text(encoding="utf-8"))["clips"]}
+    chars, used, clips, new = string.ascii_lowercase + string.digits, set(made), [], []
+    for pos, (c, role) in enumerate(seq, 1):
+        k = next(k for k in iter(lambda: "c" + "".join(rnd.choice(chars) for _ in range(9)), None) if k not in used)
+        used.add(k)
+        old = rows[c]["code"]
+        shutil.copyfile(site / "a" / f"{old}.mp3", site / "a" / f"{k}.mp3")
+        clips.append({**made[old], "c": k})
+        new.append({**rows[c], "set": "cross", "position": pos, "code": k, "role": role})
+    page, t = cross_page(text), text["en"]
+    own = [i for g in page["groups"] for i in g["items"]]
+    others = sorted((i for i in C.instruments() if i not in own), key=lambda i: t["names"][i].lower())
+    token = "k" + "".join(rnd.choice(chars) for _ in range(11))
+    (site / "sets" / f"{token}.json").write_text(json.dumps(
+        {"lang": "en", "tag": "all-", "send_key": next(r["code"] for r in links if r["set"] == "middle_east"),
+         "instruments": [{"id": i, "name": t["names"][i], "desc": t["desc"][i]} for i in own],
+         "others": [{"id": i, "name": t["names"][i]} for i in others], "clips": clips, **page}, ensure_ascii=False), encoding="utf-8")
+    C.write_csv(out / "links.csv", links + [{"set": "cross", "code": token}], ["set", "code"])
+    C.write_csv(out / "key_cross.csv", new, list(key[0]))
+    static(site)
+    print(f"cross: {len(seq)} clips {dict(Counter(r for _, r in seq))}; "
+          f"by first label {dict(Counter(r['first_label'] for r in new))}")
+
+
 def main():
+    if sys.argv[1:] == ["--cross"]:
+        return cross()
     if sys.argv[1:] == ["--refresh"]:
         return static(C.root() / "data" / "external" / "listening_round1" / "site")
     out = C.root() / "data" / "external" / "listening_round1"

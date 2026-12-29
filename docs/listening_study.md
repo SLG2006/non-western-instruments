@@ -9,11 +9,15 @@ Three listeners check the first labels, one per tradition. They are volunteers a
 | Andean (page in Spanish) | 42 | 37 | 8 | 8 | 95 |
 | Middle Eastern | 91 | 40 | 8 | 8 | 147 |
 | Chinese | 67 | 40 | 8 | 8 | 123 |
+| All three regions (only if a fourth listener joins) | 46 | 36 | 4 | 4 | 90 |
 
 - **Questioned:** usable clips where the first label differs from the instrument the clip was found under (125 clips), or whose
   recording got two different labels. A dispute between two traditions, such as guzheng and qanun, goes to both listeners.
 - **Unquestioned:** 10 random clips per instrument, from different recordings where possible. Siku has only 7.
 - **Rejected:** clips the first labeler did not accept. **Repeats:** clips heard twice, at least 30 places apart.
+- **Fourth set (added 2026-12-28, before any answer was read):** every clip in it is also in a regional set. It has all 34 disputes
+  between two regions, 12 other disputes and 3 unquestioned clips per instrument, so experts can also be compared with each other.
+  In the sheet its answers appear under `middle_east`; their session starts with `all-`.
 - Order is random. Clips have random names. The answer key is not in this repository.
 
 ## Page
@@ -27,7 +31,9 @@ Clips are played at a common volume as 128 kbit/s MP3, without the silence added
    and would make it look too low; they are reported separately. Each instrument has about 10 clips, so its own rate is rough.
 2. **Label kept** if the first labeler and the listener agree.
 3. **Disagreement, or "Can't tell":** the clip leaves the main tests until both hear it again, blind. If they still differ, it stays out.
-4. **Two listeners** on one clip: if both name the same instrument, that is the label, even if the first label was different.
+4. **More than one listener** on a clip: the label is the instrument most people heard, the first labeler included. It needs at least
+   two people and no tie. Otherwise rule 3 applies. (Wording extended on 2026-12-28 for a possible fourth listener, before any
+   answer was read. With two listeners it gives the same result as before when they agree.)
 5. **Weak instrument:** if the listener disagrees on more than 2 of its unquestioned clips, the listener hears the rest of it.
 6. **Self-consistency** of each listener comes from the repeats. With 8 clips it can only show a large problem.
 7. No model output is used to choose or change a label.

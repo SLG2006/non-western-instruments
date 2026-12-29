@@ -49,7 +49,8 @@ done
 $PY - "$BASE" "$R" <<'EOF' | tee "$R/links.txt"
 import csv, sys
 base, r = sys.argv[1:]
-names = {"andean": "Andean (Spanish)", "middle_east": "Middle Eastern (English)", "chinese": "Chinese (English)"}
+names = {"andean": "Andean (Spanish)", "middle_east": "Middle Eastern (English)", "chinese": "Chinese (English)",
+         "cross": "All three regions (English)"}
 rows = list(csv.DictReader(open(f"{r}/links.csv")))
 print("\nLINKS TO SEND")
 for x in rows: print(f"  {names[x['set']]}\n    {base}/?k={x['code']}")

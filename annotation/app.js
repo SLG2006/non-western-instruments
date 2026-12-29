@@ -25,7 +25,7 @@
     const batch = st.out.slice(0, 100);
     try {
       const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 30000);
-      const body = JSON.stringify({key, test, items: batch});
+      const body = JSON.stringify({key: S.send_key || key, test, items: batch});
       // text/plain keeps this a simple request, which is what a Google web app accepts
       const r = await fetch(window.STUDY.endpoint, {method: 'POST', body, signal: ctl.signal, keepalive: body.length < 60000});
       const ok = (await r.json()).ok; clearTimeout(t);
@@ -59,7 +59,9 @@
     screen = name; app.className = 'page ' + (cls || ''); app.replaceChildren(...kids.flat(3).filter(x => x != null && x !== false));
     window.scrollTo(0, 0); app.tabIndex = -1; app.focus({preventScroll: true});
   }
-  const defs = () => h('dl', {class: 'defs'}, S.instruments.map(i => [h('dt', {}, i.name), h('dd', {}, i.desc)]));
+  const byId = id => S.instruments.find(i => i.id === id);
+  const defs = () => (S.groups || [{items: S.instruments.map(i => i.id)}]).map(g => [g.name && h('h3', {}, g.name),
+    h('dl', {class: 'defs'}, g.items.map(byId).map(i => [h('dt', {}, i.name), h('dd', {}, i.desc)]))]);
 
   // ---------- audio: one player for the whole visit, so phones allow it to start by itself
   const audio = new Audio(); audio.preload = 'auto';
@@ -72,7 +74,7 @@
 
   // ---------- screens
   function welcome() {
-    const n = S.clips.length, m = Math.max(5, Math.round(n * 15 / 60 / 5) * 5);
+    const n = S.clips.length, m = S.minutes || Math.max(5, Math.round(n * 15 / 60 / 5) * 5);
     const bell = new Audio('sound_check.mp3');
     show('welcome', '', h('h1', {}, T.title), h('p', {}, fill(T.intro, {n, m})),
       h('p', {class: 'row'}, h('span', {}, T.sound), h('button', {class: 'plain', onclick: () => { bell.currentTime = 0; bell.play().catch(() => {}); }}, T.testSound)),
@@ -97,8 +99,9 @@
       r.setAttribute('x', k * w + w * 0.2); r.setAttribute('width', w * 0.6); r.setAttribute('y', 50 - y / 2); r.setAttribute('height', y);
       svg.append(r); return r;
     });
+    const keyOf = n => (S.keys ? S.keys[n - 1].toUpperCase() : String(n)), N = S.instruments.length;
     const btn = (id, name, n, minor) => h('button', {class: 'choice' + (minor ? ' minor' : '') + (old && old.answer === id ? ' was' : ''),
-      'aria-disabled': 'true', 'data-id': id, onclick: () => choose(id)}, h('kbd', {'aria-hidden': 'true'}, String(n)), name);
+      'aria-disabled': 'true', 'data-id': id, onclick: () => choose(id)}, h('kbd', {'aria-hidden': 'true'}, keyOf(n)), name);
     v.ask = h('p', {class: 'ask', role: 'status'}, T.wait);
     v.replay = h('button', {class: 'replay', onclick: toggle}, T.play);
     v.sw = h('input', {type: 'checkbox', role: 'switch', checked: v.also, onchange: e => { v.also = e.target.checked; }});
@@ -108,7 +111,8 @@
       h('button', {class: 'wave', 'aria-label': T.replay, onclick: restart}, svg),
       h('div', {class: 'controls'}, v.replay), v.ask,
       h('label', {class: 'switch'}, v.sw, h('span', {}, T.also)),
-      h('div', {class: 'choices'}, S.instruments.map((x, k) => btn(x.id, x.name, k + 1)), btn('something_else', T.else, 5, true), btn('cant_tell', T.cant, 6, true)),
+      S.groups && h('div', {class: 'groups'}, S.groups.map(g => [h('h2', {}, g.name), g.items.map(id => btn(id, byId(id).name, S.instruments.indexOf(byId(id)) + 1))])),
+      h('div', {class: 'choices'}, !S.groups && S.instruments.map((x, k) => btn(x.id, x.name, k + 1)), btn('something_else', T.else, N + 1, true), btn('cant_tell', T.cant, N + 2, true)),
       h('div', {class: 'under'}, h('button', {class: 'plain', disabled: i === 0, onclick: back}, T.back),
         h('button', {class: 'plain', onclick: () => { audio.pause(); guide(true); }}, T.help)));
     if (v.open) unlock();
@@ -171,7 +175,8 @@
 
   document.addEventListener('keydown', e => {
     if (screen !== 'listen' || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
-    if (/^[1-6]$/.test(e.key)) { const b = app.querySelectorAll('.choice')[e.key - 1]; e.preventDefault(); b.click(); }
+    const at = (S.keys || '123456').indexOf(e.key.toLowerCase());
+    if (e.key.length === 1 && at >= 0) { const b = app.querySelectorAll('.choice')[at]; e.preventDefault(); b.click(); }
     else if (e.key === ' ' && !/^(BUTTON|INPUT)$/.test(document.activeElement.tagName)) { e.preventDefault(); toggle(); }
   });
 
@@ -181,12 +186,13 @@
     const text = (name, label, a) => h('div', {class: 'field'}, h('label', {class: 'label', for: name}, label), h('input', Object.assign({class: 'text', id: name, name, maxlength: 200, autocomplete: 'off'}, a)));
     const nameBox = text('name', T.nameQ); nameBox.classList.add('hidden');
     const err = h('p', {class: 'bad', role: 'alert'});
-    const fam = h('fieldset', {}, h('legend', {}, T.fam, req()), S.instruments.map(i => h('div', {class: 'fam'},
+    const famOf = S.groups ? S.groups.map(g => ({id: g.id, name: g.name + ': ' + g.items.map(id => byId(id).name).join(', ')})) : S.instruments;
+    const fam = h('fieldset', {}, h('legend', {}, T.fam, req()), famOf.map(i => h('div', {class: 'fam'},
       h('label', {class: 'label', style: 'font-weight:500', for: 'fam_' + i.id}, i.name),
       h('select', {class: 'text', id: 'fam_' + i.id, name: 'fam_' + i.id}, h('option', {value: ''}, ''), T.famOpts.map((o, k) => h('option', {value: k + 1}, o))))));
     const f = h('form', {novalidate: true, onsubmit: e => {
       e.preventDefault();
-      const d = new FormData(f), famv = S.instruments.map(i => [i.id, d.get('fam_' + i.id)]);
+      const d = new FormData(f), famv = famOf.map(i => [i.id, d.get('fam_' + i.id)]);
       if (famv.some(x => !x[1]) || !d.get('credit')) { err.textContent = T.missing; return; }
       if (d.get('credit') === 'name' && !d.get('name').trim()) { err.textContent = T.missingName; return; }
       record('profile', {credit: d.get('credit'), name: d.get('credit') === 'name' ? d.get('name').trim() : '', learned_where: d.get('where').trim(),
@@ -212,7 +218,7 @@
       h('p', {class: 'foot'}, h('a', {href: 'credits.html', target: '_blank', rel: 'noopener'}, T.credits)));
   }
   function download() {
-    const a = h('a', {href: URL.createObjectURL(new Blob([JSON.stringify({key, test, items: st.log})], {type: 'application/json'})), download: 'listening-answers.json'});
+    const a = h('a', {href: URL.createObjectURL(new Blob([JSON.stringify({key: S.send_key || key, test, items: st.log})], {type: 'application/json'})), download: 'listening-answers.json'});
     a.click();
   }
 
@@ -221,7 +227,8 @@
     try {
       if (!/^k[a-z0-9]{11}$/.test(key)) throw new Error('link');
       const r = await fetch('sets/' + key + '.json'); if (!r.ok) throw new Error('link');
-      S = await r.json(); T = window.TEXT[S.lang]; document.documentElement.lang = S.lang; document.title = T.title;
+      S = await r.json(); T = Object.assign({}, window.TEXT[S.lang], S.ui);
+      if (S.tag && !st.session.startsWith(S.tag)) st.session = S.tag + st.session; document.documentElement.lang = S.lang; document.title = T.title;
     } catch (e) { return show('bad', '', h('h1', {}, T.badLink), h('p', {}, T.badLinkText)); }
     if (test) document.body.prepend(h('div', {class: 'testbar'}, T.test));
     send();
